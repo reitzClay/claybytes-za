@@ -1,6 +1,6 @@
 # ClayBytes — Agentic AI Architecture & Fractional CTO Consultancy
 
-> ClayBytes is an independent IT consultancy and engineering studio based in Zaandam, Netherlands, founded by **Clayton Reitz**. With 17+ years of experience across enterprise architecture, cloud infrastructure, and AI orchestration, ClayBytes provides executive technology leadership, agentic AI system design, and high-performance software engineering for clients in the Netherlands, South Africa, and internationally.
+> ClayBytes is an independent IT consultancy and engineering studio based in Ceres, Western Cape, South Africa, founded by **Clayton Reitz**. With 17+ years of experience across enterprise architecture, cloud infrastructure, and AI orchestration, ClayBytes provides executive technology leadership, agentic AI system design, and high-performance software engineering for clients in the Netherlands, South Africa, and internationally.
 
 ## Core Capabilities & Services
 
@@ -73,6 +73,6 @@
 - **Founder**: Clayton Reitz
 - **Email**: info@claybytes.nl
 - **Reg No**: 2026/960006/07
-- **Location**: Zaandam, Netherlands
+- **Location**: Ceres, Western Cape, South Africa
 - **Languages**: English (Native), Afrikaans (Native), Dutch (Professional B2-C1)
 - **Website**: https://claybytes.co.za
