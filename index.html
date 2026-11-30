@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="ClayBytes is an independent IT consultancy firm specializing in Agentic AI Architecture, Fractional CTO leadership, and enterprise software engineering.">
+    <title>ClayBytes - Agentic AI Architecture & Fractional CTO</title>
+
+    <!-- Theme loader: runs before CSS -->
+    <script>
+        document.documentElement.classList.add('no-transition');
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+        window.addEventListener('load', () => {
+            document.documentElement.classList.remove('no-transition');
+        });
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Utility bar -->
+    <div class="utility-bar">
+        <button id="dark-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
+
+        <div class="lang-dropdown">
+            <button class="lang-btn">🇬🇧 English <span class="arrow">▾</span></button>
+            <div class="lang-menu">
+                <a href="https://claybytes.co.za/index.html" class="lang-option active">🇬🇧 English</a>
+                <a href="https://claybytes.co.za/index-nl.html" class="lang-option">🇳🇱 Nederlands</a>
+                <a href="https://claybytes.co.za/index-af.html" class="lang-option">🇿🇦 Afrikaans</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- START: HEADER -->
+    <header>
+        <nav>
+            <div class="container nav-container">
+                <a href="https://claybytes.co.za/index.html" class="logo">
+                    <img src="assets/claybytes_mono.png" alt="ClayBytes Logo" />
+                </a>
+                <ul class="menu">
+                    <li><a href="https://claybytes.co.za/index.html" class="active">Home</a></li>
+                    <li><a href="https://claybytes.co.za/apps.html">Apps</a></li>
+                    <li><a href="https://claybytes.co.za/bootcamp.html">Bootcamp</a></li>
+                    <li><a href="https://claybytes.co.za/about.html">About Me</a></li>
+                    <li><a href="https://claybytes.co.za/contact.html">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- END: HEADER -->
+
+    <!-- START: MAIN CONTENT -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="about-profile-wrapper">
+                    <img src="assets/Clay.jpg" alt="Clayton Reitz - Founder of ClayBytes" class="profile-photo" />
+                </div>
+                <span class="badge-pill" style="margin-bottom: 20px; display: inline-block;">Agentic AI Architect & Fractional CTO</span>
+
+                <h1>Agentic AI Architecture & Strategic Fractional CTO</h1>
+                <p>
+                    With 17+ years of experience across enterprise software architecture, cloud infrastructure, and agentic AI orchestration, I deliver strategic technology leadership, AI governance, and high-throughput system modernization for modern teams and organizations.
+                </p>
+                <p>
+                    Beyond the code, I am a strategic thinker with a thirst for knowledge and a plan for everything. I focus on high-leverage architecture, agentic workflows (Spring AI, MCP, LangGraph, Rust HFT), and guiding companies through the transition to autonomous production AI environments.
+                </p>
+                <div class="social-group" style="justify-content: center; margin-top: 25px;">
+                    <a href="https://www.linkedin.com/in/clayton-r-a33b0451/" target="_blank" class="social-btn linkedin">
+                        <img src="assets/LinkedIn.png" alt="LinkedIn Logo" class="social-icon-img" />
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.youtube.com/@ClaytonRetiz" target="_blank" class="social-btn youtube">
+                        <img src="assets/Youtube.png" alt="YouTube Logo" class="social-icon-img" />
+                        <span>YouTube</span>
+                    </a>
+                    <a href="https://github.com/reitzClay" target="_blank" class="social-btn github">
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flagship Product Spotlight -->
+        <section class="container">
+            <div class="spotlight-card">
+                <div>
+                    <span class="badge-pill primary">Flagship Android App</span>
+                </div>
+                <h2 style="margin-top: 15px; margin-bottom: 12px; font-size: 2.2em;">Clibo AI Companion</h2>
+                <p style="max-width: 680px; margin: 0 auto 24px auto; font-size: 1.1em; opacity: 0.9;">
+                    A context-aware, zero-context-switching floating AI companion that sits over any Android app. Switch seamlessly between Google Gemini, Anthropic Claude, OpenAI, and local Ollama containers without leaving your active app.
+                </p>
+                <div class="cta-actions">
+                    <a href="https://claybytes.co.za/apps.html" class="btn-cta">📱 Explore Apps & Clibo AI</a>
+                    <a href="mailto:info@claybytes.nl?subject=Request%20for%20Clibo%20AI%20Companion%20Beta%20Access&body=Hi%20Clayton%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20access%20to%20download%20and%20test%20the%20Clibo%20AI%20Companion%20Android%20app.%0D%0A%0D%0AMy%20Android%20Google%20Account%20Email%3A%20%0D%0AMy%20Device%20Model%3A%20%0D%0A%0D%0AThanks%21" class="btn-secondary">📩 Request Beta Access</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fractional CTO & Advisory Offerings -->
+        <section class="container" style="margin: 40px auto;">
+            <h2 style="text-align: center; font-size: 2.2em; margin-bottom: 12px;">Enterprise Services & Fractional CTO Lead</h2>
+            <p style="text-align: center; max-width: 680px; margin: 0 auto 30px auto; opacity: 0.9;">
+                Strategic technology advisory and hands-on architecture turning AI prototypes into resilient, production-ready enterprise systems.
+            </p>
+            <div class="studio-grid">
+                <div class="studio-card">
+                    <div>
+                        <span class="card-tag">Executive Leadership</span>
+                        <h3>Fractional CTO Retainer</h3>
+                        <p>Part-time executive leadership (1–2 days/week) directing AI roadmaps, architecture reviews, vendor selection, and engineering team mentoring.</p>
+                    </div>
+                    <div class="card-tech-footer">
+                        <span class="tech-pill">Strategic AI</span>
+                        <span class="tech-pill">Tech Governance</span>
+                        <span class="tech-pill">System Audit</span>
+                    </div>
+                </div>
+                <div class="studio-card">
+                    <div>
+                        <span class="card-tag">Systems Orchestration</span>
+                        <h3>Agentic AI Architecture</h3>
+                        <p>Designing multi-agent systems, tool-server integration via Model Context Protocol (MCP), LangGraph pipelines, RAG, and BYOK encrypted storage.</p>
+                    </div>
+                    <div class="card-tech-footer">
+                        <span class="tech-pill">Spring AI</span>
+                        <span class="tech-pill">MCP</span>
+                        <span class="tech-pill">LangGraph</span>
+                        <span class="tech-pill">Ollama</span>
+                    </div>
+                </div>
+                <div class="studio-card">
+                    <div>
+                        <span class="card-tag">Low-Latency & Modernization</span>
+                        <h3>HFT & Enterprise Systems</h3>
+                        <p>Rust-based Solana MEV/arbitrage execution engines, Java 21 Virtual Threads (Project Loom), and legacy BBj/mainframe modernization.</p>
+                    </div>
+                    <div class="card-tech-footer">
+                        <span class="tech-pill">Rust</span>
+                        <span class="tech-pill">Java 21 Loom</span>
+                        <span class="tech-pill">IBM MQ / IIB</span>
+                        <span class="tech-pill">CUDA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Carousel -->
+        <section class="page-section">
+            <h2 style="text-align: center;">Companies I’ve Worked With</h2>
+            <div class="carousel">
+                <div class="group">
+
+                    <div class="carousel-item">
+                        <a href="https://www.aame.nl/en/" target="_blank">
+                            <img src="assets/Aame.jpg" alt="AAme Flex Solutions B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://new.abb.com/benelux" target="_blank">
+                            <img src="assets/ABB.png" alt="ABB B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.belastingdienst.nl" target="_blank">
+                            <img src="assets/belastingDienst.png" alt="Belastingdienst Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.dictu.nl/" target="_blank">
+                            <img src="assets/DICTU.png" alt="DICTU Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://eonics.nl/" target="_blank">
+                            <img src="assets/eonics.png" alt="Eonics Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.tekenjetuin.nl/" target="_blank">
+                            <img src="assets/garDsign.png" alt="GarDsign Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://i1solutions.co.za" target="_blank">
+                            <img src="assets/i1sol.png" alt="i1solutions Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.metropolitan.co.za" target="_blank">
+                            <img src="assets/mhg.jpg" alt="metropolitan Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.omniaretail.com/" target="_blank">
+                            <img src="assets/omnia.png" alt="omniaretail Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.outtask.nl" target="_blank">
+                            <img src="assets/outtask.jpg" alt="Outtask B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.westerncape.gov.za/department-premier-contact-us-0" target="_blank">
+                            <img src="assets/prem.jpg" alt="department of the premier Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.santam.co.za" target="_blank">
+                            <img src="assets/santam.jpg" alt="Santam Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.tcs.com" target="_blank">
+                            <img src="assets/tcs.png" alt="TCS Logo">
+                        </a>
+                    </div>
+
+                </div>
+                <!-- Duplicate group for seamless loop -->
+                <div class="group" aria-hidden="true">
+
+                    <div class="carousel-item">
+                        <a href="https://www.aame.nl/en/" target="_blank">
+                            <img src="assets/Aame.jpg" alt="AAme Flex Solutions B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://new.abb.com/benelux" target="_blank">
+                            <img src="assets/ABB.png" alt="ABB B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.belastingdienst.nl" target="_blank">
+                            <img src="assets/belastingDienst.png" alt="Belastingdienst Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.dictu.nl/" target="_blank">
+                            <img src="assets/DICTU.png" alt="DICTU Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://eonics.nl/" target="_blank">
+                            <img src="assets/eonics.png" alt="Eonics Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.tekenjetuin.nl/" target="_blank">
+                            <img src="assets/garDsign.png" alt="GarDsign Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://i1solutions.co.za" target="_blank">
+                            <img src="assets/i1sol.png" alt="i1solutions Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.metropolitan.co.za" target="_blank">
+                            <img src="assets/mhg.jpg" alt="metropolitan Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.omniaretail.com/" target="_blank">
+                            <img src="assets/omnia.png" alt="omniaretail Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.outtask.nl" target="_blank">
+                            <img src="assets/outtask.jpg" alt="Outtask B.V. Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.westerncape.gov.za/department-premier-contact-us-0" target="_blank">
+                            <img src="assets/prem.jpg" alt="department of the premier Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.santam.co.za" target="_blank">
+                            <img src="assets/santam.jpg" alt="Santam Logo">
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a href="https://www.tcs.com" target="_blank">
+                            <img src="assets/tcs.png" alt="TCS Logo">
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- END: MAIN CONTENT -->
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>ClayBytes — KVK: 99562480</p>
+            <p>&copy; 2026 ClayBytes. All rights reserved.</p>
+            <ul class="menu" style="list-style-type:none; margin:0; padding:0; display:flex; justify-content:center;">
+                <li><a href="https://claybytes.co.za/contact.html">Contact Me</a></li>
+                <li><a href="https://claybytes.co.za/privacy.html">Privacy Policy</a></li>
+                <li><a href="https://claybytes.co.za/terms.html">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+    <!-- END: FOOTER -->
+
+    <script type="text/javascript" id="hs-script-loader" async defer
+        src="//js-eu1.hs-scripts.com/147670991.js"></script>
+    <script src="/assets/theme.js"></script>
+
+    <!-- Floating Legal Terms Popup Toast -->
+    <div id="legal-toast" class="legal-toast" style="display: none;">
+        <div class="legal-toast-header">
+            <span class="legal-toast-title">📜 Terms & Privacy</span>
+        </div>
+        <p>
+            Exploring ClayBytes or testing Clibo AI? Please take a moment to review our <a href="https://claybytes.co.za/terms.html">Terms of Service</a> & <a href="https://claybytes.co.za/privacy.html">Privacy Policy</a>.
+        </p>
+        <button class="legal-toast-btn" onclick="dismissLegalToast()">Got it ✓</button>
+    </div>
+
+    <script>
+        (function() {
+            if (!localStorage.getItem('claybytes_legal_toast_dismissed')) {
+                setTimeout(function() {
+                    var toast = document.getElementById('legal-toast');
+                    if (toast) toast.style.display = 'flex';
+                }, 1200);
+            }
+        })();
+        function dismissLegalToast() {
+            localStorage.setItem('claybytes_legal_toast_dismissed', 'true');
+            var toast = document.getElementById('legal-toast');
+            if (toast) toast.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

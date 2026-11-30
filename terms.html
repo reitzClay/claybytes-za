@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service – ClayBytes</title>
+
+    <!-- Theme loader: runs before CSS -->
+    <script>
+        document.documentElement.classList.add('no-transition');
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+        window.addEventListener('load', () => {
+            document.documentElement.classList.remove('no-transition');
+        });
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Utility bar -->
+    <div class="utility-bar">
+        <button id="dark-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
+
+        <div class="lang-dropdown">
+            <button class="lang-btn">🇬🇧 English <span class="arrow">▾</span></button>
+            <div class="lang-menu">
+                <a href="https://claybytes.co.za/terms.html" class="lang-option active">🇬🇧 English</a>
+                <a href="https://claybytes.co.za/voorwaarden.html" class="lang-option">🇳🇱 Nederlands</a>
+                <a href="https://claybytes.co.za/terme.html" class="lang-option">🇿🇦 Afrikaans</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="container nav-container">
+                <a href="https://claybytes.co.za/index.html" class="logo">
+                    <img src="assets/claybytes_mono.png" alt="ClayBytes Logo" />
+                </a>
+                <ul class="menu">
+                    <li><a href="https://claybytes.co.za/index.html">Home</a></li>
+                    <li><a href="https://claybytes.co.za/apps.html">Apps</a></li>
+                    <li><a href="https://claybytes.co.za/bootcamp.html">Bootcamp</a></li>
+                    <li><a href="https://claybytes.co.za/about.html">About Me</a></li>
+                    <li><a href="https://claybytes.co.za/contact.html">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-section">
+        <h1>Terms of Service</h1>
+        <p class="page-intro">Last updated: January 2026</p>
+
+        <div class="info-block">
+            <h2>1. General Information</h2>
+            <p>
+                This website provides information about ClayBytes and the services offered.
+                All content is intended for informational purposes only and does not constitute
+                professional advice, consultancy, or a binding offer.
+            </p>
+
+            <h2>2. Intellectual Property</h2>
+            <p>
+                All content on this website — including text, graphics, logos, and code — is the
+                property of ClayBytes unless otherwise stated. You may not copy, reproduce, modify,
+                or redistribute any content without prior written permission.
+            </p>
+
+            <h2>3. No Guarantees</h2>
+            <p>
+                ClayBytes strives to ensure that all information on this website is accurate and
+                up to date. However, we do not guarantee that the content is complete, current,
+                or free from errors. Use of the website is at your own risk.
+            </p>
+
+            <h2>4. Limitation of Liability</h2>
+            <p>
+                ClayBytes is not liable for any direct, indirect, incidental, or consequential
+                damages arising from the use of this website, reliance on its content, or
+                inability to access the site.
+            </p>
+
+            <h2>5. External Links</h2>
+            <p>
+                This website may contain links to external websites. ClayBytes is not responsible
+                for the content, security, or privacy practices of third‑party sites. Accessing
+                external links is at your own discretion.
+            </p>
+
+            <h2>6. Changes to These Terms</h2>
+            <p>
+                ClayBytes may update or modify these Terms of Service at any time. The most recent
+                version will always be available on this page. Continued use of the website after
+                changes are published constitutes acceptance of the updated terms.
+            </p>
+
+            <h2>7. Mobile Applications & Beta Testing Terms</h2>
+            <p>
+                For applications published by ClayBytes (including <strong>Clibo AI Companion</strong>, package name <code>nl.claybytes.clibo</code>):
+            </p>
+            <ul>
+                <li><strong>Early Access & Beta Releases:</strong> Applications distributed via Firebase App Distribution are early-access beta releases provided on an "as-is" and "as-available" basis for evaluation purposes.</li>
+                <li><strong>AI-Generated Output Disclaimer:</strong> Responses generated by AI models are intended for informational assistance only. ClayBytes accepts no liability for decisions made based on AI-generated outputs.</li>
+                <li><strong>Acceptable Use Policy:</strong> You agree not to misuse mobile applications, bypass API rate limits, or interfere with backend server infrastructure.</li>
+            </ul>
+
+            <h2>8. Governing Law</h2>
+            <p>
+                These Terms of Service are governed by the laws of the Netherlands. Any disputes
+                arising from the use of this website shall be resolved under the exclusive
+                jurisdiction of Dutch courts.
+            </p>
+
+            <h2>9. Contact</h2>
+            <p>
+                For questions regarding these terms, contact:<br>
+                <a href="mailto:info@claybytes.nl">info@claybytes.nl</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>ClayBytes — KVK: 99562480</p>
+            <p>&copy; 2026 ClayBytes. All rights reserved.</p>
+            <ul class="menu" style="list-style-type:none; margin:0; padding:0; display:flex; justify-content:center;">
+                <li><a href="https://claybytes.co.za/contact.html">Contact Me</a></li>
+                <li><a href="https://claybytes.co.za/privacy.html">Privacy Policy</a></li>
+                <li><a href="https://claybytes.co.za/terms.html" class="active">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Start of HubSpot Embed Code -->
+    <script type="text/javascript" id="hs-script-loader" async defer
+        src="//js-eu1.hs-scripts.com/147670991.js"></script>
+    <!-- End of HubSpot Embed Code -->
+    <!-- Theme toggle logic -->
+    <script src="/assets/theme.js"></script>
+</body>
+
+</html>
