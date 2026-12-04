@@ -13,8 +13,8 @@
 - **Multi-Model AI Routing**: Architecting dynamic model routing across Google Gemini (3.5 Flash Lite / 3.8 Flash), OpenAI (gpt-4o-mini), Anthropic Claude (3.5 Sonnet), and local **Ollama** instances with Server-Sent Events (SSE) streaming.
 - **RAG & Context Engineering**: Connecting LLMs and autonomous agents securely to unified data layers, vector databases, and enterprise backends.
 
-### 3. High-Performance Trading & Real-Time Engineering
-- **Solana MEV & HFT Engine**: Sub-millisecond execution cores engineered in **Rust**, leveraging **Jito-Solana** atomic bundles, **Helius Yellowstone Geyser (gRPC)**, and **NVIDIA GPU inference (TensorRT / CUDA)**.
+### 3. High-Performance Concurrency & Real-Time Systems
+- **Low-Latency Systems R&D**: High-performance concurrency models, lock-free ring buffers, and sub-millisecond execution engines engineered in **Rust** and **Java 21 Virtual Threads**.
 - **Real-Time Communication**: Multi-user media streaming and low-latency state synchronization using **WebRTC**, **LiveKit**, **MQTT**, and **Redis TimeSeries**.
 
 ### 4. Enterprise System Modernization & Integration
