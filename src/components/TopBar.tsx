@@ -1,0 +1,67 @@
+import { FileText, MessageCircle, Rocket, Sparkles } from 'lucide-react';
+import { FOUNDER_PROFILE } from '../data/timeline';
+
+interface TopBarProps {
+  classicOpen: boolean;
+  onJumpToBootcamp: () => void;
+  onToggleClassic: (open: boolean) => void;
+}
+
+export function TopBar({
+  classicOpen,
+  onJumpToBootcamp,
+  onToggleClassic,
+}: TopBarProps) {
+  return (
+    <header className="pointer-events-none fixed top-3 left-3 right-3 z-20 flex flex-wrap items-start justify-between gap-2.5 sm:top-4 sm:left-4 sm:right-4">
+      {/* Brand Badge */}
+      <div className="pointer-events-auto max-w-[330px] rounded-xl border border-slate-400/20 border-l-4 border-l-cyan-400 bg-slate-950/80 px-3.5 py-2.5 backdrop-blur-md shadow-xl">
+        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-cyan-400 uppercase">
+          <Sparkles className="h-3 w-3" />
+          <span>ClayBytes // Sky-Runway v2</span>
+        </div>
+        <h1 className="mt-0.5 text-sm font-bold text-slate-100 sm:text-base">
+          {FOUNDER_PROFILE.founder} — 15+ Yrs Systems &amp; AI
+        </h1>
+        <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
+          {FOUNDER_PROFILE.location}
+        </p>
+      </div>
+
+      {/* Primary Action Controls */}
+      <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={onJumpToBootcamp}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-400/55 bg-emerald-950/75 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-300 shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-900/80"
+        >
+          <Rocket className="h-3.5 w-3.5" />
+          <span>Jump to Bootcamp</span>
+        </button>
+
+        <a
+          href={FOUNDER_PROFILE.bootcampWhatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-400/25 bg-slate-950/80 px-3 py-2 font-mono text-xs text-slate-200 backdrop-blur-md transition hover:border-emerald-400/60 hover:text-emerald-300"
+        >
+          <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+          <span>WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          onClick={() => onToggleClassic(!classicOpen)}
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 font-mono text-xs backdrop-blur-md transition hover:-translate-y-0.5 ${
+            classicOpen
+              ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
+              : 'border-slate-400/25 bg-slate-950/80 text-slate-200 hover:border-cyan-400/70'
+          }`}
+        >
+          <FileText className="h-3.5 w-3.5" />
+          <span>{classicOpen ? '3D Runway' : 'Classic View'}</span>
+        </button>
+      </div>
+    </header>
+  );
+}
