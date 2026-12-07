@@ -66,7 +66,7 @@ export function App() {
           <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-800">
             <div className="flex items-center gap-2 font-mono text-xs font-bold text-cyan-400">
               <span className="inline-block h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-              FLIGHT CONTROLS
+              FLIGHT & CAMERA CONTROLS
             </div>
             <span className="font-mono text-[10px] text-slate-400">Click or press any key</span>
           </div>
@@ -104,14 +104,14 @@ export function App() {
               <kbd className="rounded border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 text-[11px] font-bold text-slate-100">
                 Drag
               </kbd>
-              <span className="text-[11px] text-slate-400">Free Look</span>
+              <span className="text-[11px] text-slate-400">360° Free Orbit</span>
             </div>
 
             <div className="flex items-center gap-1.5">
               <kbd className="rounded border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 text-[11px] font-bold text-slate-100">
-                T
+                Shift + Wheel
               </kbd>
-              <span className="text-[11px] text-slate-400">Toggle Theme</span>
+              <span className="text-[11px] text-slate-400">Zoom Distance</span>
             </div>
           </div>
         </div>

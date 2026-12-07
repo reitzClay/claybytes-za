@@ -53,8 +53,10 @@ export class RunwayScene {
   private targetY = 4.2;
   private currentY = 4.2;
 
+  private camDist = 11.5;
+  private targetCamDist = 11.5;
   private camYawOffset = 0;
-  private camPitchOffset = 0.14;
+  private camPitchOffset = 0.25;
   private isDragging = false;
   private prevPointer = { x: 0, y: 0 };
   private touchStartY: number | null = null;
@@ -448,11 +450,22 @@ export class RunwayScene {
     const target = e.target as HTMLElement | null;
     if (target && target !== this.renderer.domElement) return;
     e.preventDefault();
-    this.targetZ = THREE.MathUtils.clamp(
-      this.targetZ - e.deltaY * 0.055,
-      this.minZ,
-      this.startZ
-    );
+
+    if (e.shiftKey) {
+      // Shift + Scroll zooms camera distance in/out
+      this.targetCamDist = THREE.MathUtils.clamp(
+        this.targetCamDist + e.deltaY * 0.02,
+        3.5,
+        35.0
+      );
+    } else {
+      // Standard Scroll flies forward/backward down -Z runway
+      this.targetZ = THREE.MathUtils.clamp(
+        this.targetZ - e.deltaY * 0.055,
+        this.minZ,
+        this.startZ
+      );
+    }
   };
 
   private onKeyDown = (e: KeyboardEvent): void => {
@@ -496,17 +509,18 @@ export class RunwayScene {
 
   private onPointerMove = (e: PointerEvent): void => {
     if (!this.isDragging) return;
-    this.camYawOffset = THREE.MathUtils.clamp(
-      this.camYawOffset - (e.clientX - this.prevPointer.x) * 0.0045,
-      -0.85,
-      0.85
-    );
+    const rotSpeed = 0.0055;
+    this.camYawOffset += (e.clientX - this.prevPointer.x) * rotSpeed;
     this.camPitchOffset = THREE.MathUtils.clamp(
-      this.camPitchOffset + (e.clientY - this.prevPointer.y) * 0.0035,
-      -0.12,
-      0.55
+      this.camPitchOffset + (e.clientY - this.prevPointer.y) * rotSpeed,
+      -0.45,
+      1.35
     );
     this.prevPointer = { x: e.clientX, y: e.clientY };
+  };
+
+  private onContextMenu = (e: MouseEvent): void => {
+    e.preventDefault();
   };
 
   private onPointerUp = (): void => {
@@ -554,6 +568,7 @@ export class RunwayScene {
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
     dom.addEventListener('pointerdown', this.onPointerDown);
+    dom.addEventListener('contextmenu', this.onContextMenu);
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
     dom.addEventListener('touchstart', this.onTouchStart, { passive: true });
@@ -566,6 +581,9 @@ export class RunwayScene {
     const dom = this.renderer.domElement;
     window.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('keyup', this.onKeyUp);
+    dom.removeEventListener('pointerdown', this.onPointerDown);
+    dom.removeEventListener('contextmenu', this.onContextMenu);
     window.removeEventListener('keyup', this.onKeyUp);
     dom.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointermove', this.onPointerMove);
@@ -708,19 +726,22 @@ export class RunwayScene {
       if (c.mesh.position.x > 85) c.mesh.position.x = -85;
     });
 
-    // Smooth Chase Camera behind ClayBot looking down the -Z runway
-    if (!this.isDragging) {
-      this.camYawOffset = THREE.MathUtils.lerp(this.camYawOffset, 0, 0.04);
-      this.camPitchOffset = THREE.MathUtils.lerp(this.camPitchOffset, 0.14, 0.04);
-    }
-    const camDist = 11.5;
+    // Smooth 3D Orbit Camera around ClayBot with view freedom
+    this.camDist = THREE.MathUtils.lerp(this.camDist, this.targetCamDist, 0.12);
+
+    const cosPitch = Math.cos(this.camPitchOffset);
+    const sinPitch = Math.sin(this.camPitchOffset);
+    const sinYaw = Math.sin(this.camYawOffset);
+    const cosYaw = Math.cos(this.camYawOffset);
+
     const desiredCamPos = new THREE.Vector3(
-      bot.position.x + Math.sin(this.camYawOffset) * camDist,
-      bot.position.y + 3.1 + this.camPitchOffset * 7.5,
-      bot.position.z + Math.cos(this.camYawOffset) * camDist
+      bot.position.x + sinYaw * cosPitch * this.camDist,
+      bot.position.y + sinPitch * this.camDist + 1.2,
+      bot.position.z + cosYaw * cosPitch * this.camDist
     );
-    this.camera.position.lerp(desiredCamPos, 0.12);
-    this.camera.lookAt(bot.position.x * 0.5, bot.position.y + 0.9, bot.position.z - 14);
+
+    this.camera.position.lerp(desiredCamPos, 0.15);
+    this.camera.lookAt(bot.position.x, bot.position.y + 1.0, bot.position.z);
 
     if (nearest.id !== this.activeMilestoneId || atHorizon !== this.activeAtHorizon) {
       this.activeMilestoneId = nearest.id;
