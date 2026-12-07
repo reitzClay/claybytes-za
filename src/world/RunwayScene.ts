@@ -426,6 +426,11 @@ export class RunwayScene {
     this.uiBlocked = blocked;
   }
 
+  public adjustAltitude(delta: number): void {
+    if (this.uiBlocked) return;
+    this.targetY = THREE.MathUtils.clamp(this.targetY + delta, 3.0, 38.0);
+  }
+
   public jumpToMilestone(id: string): void {
     if (id === 'horizon-2027') {
       this.targetZ = HORIZON_GATE_Z + 18;
