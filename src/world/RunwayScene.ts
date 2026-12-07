@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js';
 import { Timer } from 'three/addons/misc/Timer.js';
 import {
   HORIZON_GATE_Z,
@@ -8,8 +7,6 @@ import {
 } from '../data/timeline';
 import { createClayBot } from './createClayBot';
 import {
-  createHorizonGate,
-  createMilestoneStructure,
   type AnimatedMilestoneRefs,
 } from './createMilestone';
 
@@ -24,24 +21,25 @@ export interface RunwayCallbacks {
   onActiveMilestoneChange: (milestone: TimelineMilestone, atHorizon: boolean) => void;
   onTelemetry: (telemetry: TelemetrySnapshot) => void;
   onBoostRing: () => void;
+  onThemeChange: (mode: 'light' | 'dark') => void;
 }
 
 export class RunwayScene {
   private container: HTMLElement;
-  private callbacks: RunwayCallbacks;
+  private callbacks?: Partial<RunwayCallbacks>;
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
-  private sky: Sky;
+  private starsPoints?: THREE.Points;
+  private domeMat?: THREE.ShaderMaterial;
+  private hemiLight: THREE.HemisphereLight;
   private sunLight: THREE.DirectionalLight;
-  private pmremGenerator: THREE.PMREMGenerator;
-  private envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private themeMode: 'light' | 'dark' = 'light';
   private timer: Timer;
   private rafId = 0;
 
   private botController: ReturnType<typeof createClayBot>;
   private milestoneRefs: AnimatedMilestoneRefs;
-  private boostRings: Array<{ mesh: THREE.Mesh; cooldown: number }> = [];
   private clouds: Array<{ mesh: THREE.Mesh; speed: number }> = [];
   private disposables: Array<{ dispose: () => void }> = [];
 
@@ -63,20 +61,17 @@ export class RunwayScene {
   private keys: Record<string, boolean> = {};
   private uiBlocked = false;
 
-  // Atmospheric sun interpolation state
-  private currentSunElev = 10;
-  private lastPmremElev = -999;
-  private lastPmremTime = 0;
   private activeMilestoneId = TIMELINE_MILESTONES[0].id;
   private activeAtHorizon = false;
   private prevBotZ = 8;
 
-  constructor(container: HTMLElement, callbacks: RunwayCallbacks) {
+  constructor(container: HTMLElement, callbacks?: Partial<RunwayCallbacks>) {
     this.container = container;
     this.callbacks = callbacks;
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x0b1324, 0.0042);
+    this.scene.background = new THREE.Color(0x0b1324);
+    this.scene.fog = new THREE.FogExp2(0x0b1324, 0.0038);
 
     this.camera = new THREE.PerspectiveCamera(
       60,
@@ -93,25 +88,15 @@ export class RunwayScene {
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.72;
+    this.renderer.toneMappingExposure = 0.85;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(this.renderer.domElement);
 
-    // Atmospheric Sky + SunLight + PMREM environment
-    this.sky = new Sky();
-    this.sky.scale.setScalar(10000);
-    this.scene.add(this.sky);
-    const skyUniforms = this.sky.material.uniforms;
-    skyUniforms['turbidity'].value = 6.5;
-    skyUniforms['rayleigh'].value = 2.2;
-    skyUniforms['mieCoefficient'].value = 0.005;
-    skyUniforms['mieDirectionalG'].value = 0.82;
+    this.hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.95);
+    this.scene.add(this.hemiLight);
 
-    const hemi = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.65);
-    this.scene.add(hemi);
-
-    this.sunLight = new THREE.DirectionalLight(0xffb86b, 2.6);
+    this.sunLight = new THREE.DirectionalLight(0xfffaed, 2.6);
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
     this.sunLight.shadow.camera.near = 1;
@@ -125,12 +110,10 @@ export class RunwayScene {
     this.scene.add(this.sunLight);
     this.scene.add(this.sunLight.target);
 
-    this.pmremGenerator = new THREE.PMREMGenerator(this.renderer);
-    this.pmremGenerator.compileEquirectangularShader();
-
+    this.buildSky();
     this.buildRunwayDeck();
     this.buildInstancedSkylineAndPosts();
-    this.buildCloudsAndBoostRings();
+    this.buildClouds();
 
     this.milestoneRefs = {
       satellites: [],
@@ -138,13 +121,9 @@ export class RunwayScene {
       billboards: [],
       dispose: () => {},
     };
-    TIMELINE_MILESTONES.forEach((m) =>
-      createMilestoneStructure(m, this.scene, this.milestoneRefs)
-    );
-    createHorizonGate(HORIZON_GATE_Z, this.scene, this.milestoneRefs);
 
     this.botController = createClayBot(this.scene);
-    this.updateSunAtmosphere(TIMELINE_MILESTONES[0].sunElevationDeg, TIMELINE_MILESTONES[0].sunColorHex, true);
+    this.setTheme('light');
 
     this.timer = new Timer();
     this.timer.connect(document);
@@ -268,11 +247,154 @@ export class RunwayScene {
     this.scene.add(skyline);
   }
 
-  private buildCloudsAndBoostRings(): void {
+  private buildSky(): void {
+    // Dynamic Sky Dome (Supports Light & Cyberpunk Dark Mode)
+    const domeGeo = this.track(new THREE.SphereGeometry(500, 48, 24));
+    this.domeMat = this.track(
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        toneMapped: false,
+        uniforms: {
+          topColor: { value: new THREE.Color(0x38bdf8) },
+          horizonColor: { value: new THREE.Color(0xe0f2fe) },
+          bottomColor: { value: new THREE.Color(0x0b1324) },
+        },
+        vertexShader: `
+          varying vec3 vWorldPosition;
+          void main() {
+            vec4 worldPos = modelMatrix * vec4(position, 1.0);
+            vWorldPosition = worldPos.xyz;
+            gl_Position = projectionMatrix * viewMatrix * worldPos;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorldPosition;
+          uniform vec3 topColor;
+          uniform vec3 horizonColor;
+          uniform vec3 bottomColor;
+
+          void main() {
+            float h = normalize(vWorldPosition).y;
+            vec3 col;
+            if (h > 0.0) {
+              float factor = pow(h, 0.42);
+              col = mix(horizonColor, topColor, factor);
+            } else {
+              float factor = pow(-h, 0.5);
+              col = mix(horizonColor, bottomColor, factor);
+            }
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    const dome = new THREE.Mesh(domeGeo, this.domeMat);
+    this.scene.add(dome);
+
+    // Starfield Points
+    const starCount = 1600;
+    const starPositions = new Float32Array(starCount * 3);
+    const starColors = new Float32Array(starCount * 3);
+
+    const palette = [
+      new THREE.Color(0x38bdf8),
+      new THREE.Color(0xc084fc),
+      new THREE.Color(0xf472b6),
+      new THREE.Color(0xffffff),
+    ];
+
+    for (let i = 0; i < starCount; i++) {
+      const radius = 300 + Math.random() * 180;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 0.95);
+
+      const x = radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.cos(phi) + 10;
+      const z = radius * Math.sin(phi) * Math.sin(theta);
+
+      starPositions[i * 3] = x;
+      starPositions[i * 3 + 1] = y;
+      starPositions[i * 3 + 2] = z;
+
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      starColors[i * 3] = col.r;
+      starColors[i * 3 + 1] = col.g;
+      starColors[i * 3 + 2] = col.b;
+    }
+
+    const starGeo = this.track(new THREE.BufferGeometry());
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+    const starMat = this.track(
+      new THREE.PointsMaterial({
+        size: 2.2,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.88,
+        toneMapped: false,
+      })
+    );
+
+    this.starsPoints = new THREE.Points(starGeo, starMat);
+    this.starsPoints.visible = false;
+    this.scene.add(this.starsPoints);
+  }
+
+  public setTheme(mode: 'light' | 'dark'): void {
+    this.themeMode = mode;
+    if (!this.domeMat) return;
+
+    if (mode === 'light') {
+      this.scene.background = new THREE.Color(0x0b1324);
+      if (this.scene.fog instanceof THREE.FogExp2) {
+        this.scene.fog.color.setHex(0x0b1324);
+      }
+      this.domeMat.uniforms.topColor.value.setHex(0x38bdf8);
+      this.domeMat.uniforms.horizonColor.value.setHex(0xe0f2fe);
+      this.domeMat.uniforms.bottomColor.value.setHex(0x0b1324);
+
+      if (this.starsPoints) this.starsPoints.visible = false;
+      this.hemiLight.color.setHex(0xe0f2fe);
+      this.hemiLight.groundColor.setHex(0x0f172a);
+      this.hemiLight.intensity = 0.95;
+
+      this.sunLight.color.setHex(0xfffaed);
+      this.sunLight.intensity = 2.6;
+    } else {
+      this.scene.background = new THREE.Color(0x02040d);
+      if (this.scene.fog instanceof THREE.FogExp2) {
+        this.scene.fog.color.setHex(0x02040d);
+      }
+      this.domeMat.uniforms.topColor.value.setHex(0x02040d);
+      this.domeMat.uniforms.horizonColor.value.setHex(0x0891b2);
+      this.domeMat.uniforms.bottomColor.value.setHex(0x020308);
+
+      if (this.starsPoints) this.starsPoints.visible = true;
+      this.hemiLight.color.setHex(0x38bdf8);
+      this.hemiLight.groundColor.setHex(0x0f172a);
+      this.hemiLight.intensity = 0.75;
+
+      this.sunLight.color.setHex(0x38bdf8);
+      this.sunLight.intensity = 2.2;
+    }
+  }
+
+  public toggleTheme(): 'light' | 'dark' {
+    const next = this.themeMode === 'light' ? 'dark' : 'light';
+    this.setTheme(next);
+    return next;
+  }
+
+  public getTheme(): 'light' | 'dark' {
+    return this.themeMode;
+  }
+
+  private buildClouds(): void {
     const cloudGeo = this.track(new THREE.BoxGeometry(1, 1, 1));
     const cloudMat = this.track(
       new THREE.MeshStandardMaterial({
-        color: 0x334155,
+        color: 0x1e293b,
         transparent: true,
         opacity: 0.35,
         roughness: 0.9,
@@ -289,68 +411,13 @@ export class RunwayScene {
       this.scene.add(mesh);
       this.clouds.push({ mesh, speed: 0.5 + Math.random() * 0.7 });
     }
-
-    const ringGeo = this.track(new THREE.TorusGeometry(3.4, 0.17, 12, 36));
-    const ringCoords: Array<[number, number, number]> = [
-      [-24, 5.2, 0xf59e0b],
-      [-72, 6.5, 0xfb923c],
-      [-128, 12, 0x22d3ee],
-      [-172, 20, 0x38bdf8],
-      [-215, 8.5, 0xa855f7],
-      [-268, 6.2, 0x10b981],
-    ];
-    ringCoords.forEach(([z, y, col]) => {
-      const ringMat = this.track(
-        new THREE.MeshBasicMaterial({ color: col, toneMapped: false })
-      );
-      const mesh = new THREE.Mesh(ringGeo, ringMat);
-      mesh.position.set(0, y, z);
-      this.scene.add(mesh);
-      this.boostRings.push({ mesh, cooldown: 0 });
-    });
   }
 
-  private updateSunAtmosphere(elevationDeg: number, sunHex: number, forcePmrem = false): void {
-    const phi = THREE.MathUtils.degToRad(90 - elevationDeg);
-    const theta = THREE.MathUtils.degToRad(165);
-    const sunDir = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
-
-    this.sky.material.uniforms['sunPosition'].value.copy(sunDir);
-
-    // Anchor directional sun relative to ClayBot so shadows stay crisp along the entire highway
-    this.sunLight.position.set(
-      sunDir.x * 80,
-      Math.max(12, sunDir.y * 80),
-      this.currentZ + sunDir.z * 80
-    );
+  private updateSunAtmosphere(): void {
+    // Anchor directional moonlight relative to ClayBot
+    this.sunLight.position.set(0, 50, this.currentZ + 30);
     this.sunLight.target.position.set(0, 0, this.currentZ - 12);
     this.sunLight.target.updateMatrixWorld();
-
-    const desiredColor = new THREE.Color(sunHex);
-    this.sunLight.color.lerp(desiredColor, 0.08);
-
-    // Fog smoothly darkens during golden hour / twilight finale
-    const fogDarkness = THREE.MathUtils.clamp((elevationDeg - 5) / 30, 0, 1);
-    const fogColor = new THREE.Color().setRGB(
-      0.04 + fogDarkness * 0.1,
-      0.06 + fogDarkness * 0.15,
-      0.13 + fogDarkness * 0.22
-    );
-    if (this.scene.fog instanceof THREE.FogExp2) {
-      this.scene.fog.color.lerp(fogColor, 0.08);
-    }
-
-    const now = performance.now();
-    if (
-      forcePmrem ||
-      (Math.abs(elevationDeg - this.lastPmremElev) >= 1.6 && now - this.lastPmremTime > 450)
-    ) {
-      this.lastPmremElev = elevationDeg;
-      this.lastPmremTime = now;
-      this.envRenderTarget?.dispose();
-      this.envRenderTarget = this.pmremGenerator.fromScene(this.sky as unknown as THREE.Scene, 0.04);
-      this.scene.environment = this.envRenderTarget.texture;
-    }
   }
 
   public setUiBlocked(blocked: boolean): void {
@@ -396,7 +463,11 @@ export class RunwayScene {
     }
     const k = e.key.toLowerCase();
     this.keys[k] = true;
-    if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+    if (k === 't') {
+      const mode = this.toggleTheme();
+      this.callbacks?.onThemeChange?.(mode);
+    }
+    if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'control'].includes(k)) {
       e.preventDefault();
     }
   };
@@ -556,7 +627,7 @@ export class RunwayScene {
       if (this.keys[' ']) {
         this.targetY += 16 * dt;
       }
-      if (this.keys['c'] || this.keys['q']) {
+      if (this.keys['c'] || this.keys['q'] || this.keys['control']) {
         this.targetY -= 16 * dt;
       }
     }
@@ -579,9 +650,12 @@ export class RunwayScene {
     const lateralTilt = (this.currentX - this.targetX) * 0.09;
     const forwardPitch = -THREE.MathUtils.clamp(vz * 0.014, -0.25, 0.35);
 
-    const { nearest, atHorizon, elev, sunColor } = this.getInterpolatedEraAtmosphere();
-    this.currentSunElev = THREE.MathUtils.lerp(this.currentSunElev, elev, 0.06);
-    this.updateSunAtmosphere(this.currentSunElev, sunColor);
+    if (this.starsPoints && this.starsPoints.visible) {
+      this.starsPoints.rotation.y = elapsed * 0.012;
+    }
+
+    const { nearest, atHorizon } = this.getInterpolatedEraAtmosphere();
+    this.updateSunAtmosphere();
 
     this.botController.update(
       elapsed,
@@ -616,20 +690,10 @@ export class RunwayScene {
       b.lookAt(this.camera.position.x, b.getWorldPosition(new THREE.Vector3()).y, this.camera.position.z);
     });
 
-    // Drift clouds & detect Boost Rings
+    // Drift clouds
     this.clouds.forEach((c) => {
       c.mesh.position.x += c.speed * dt;
       if (c.mesh.position.x > 85) c.mesh.position.x = -85;
-    });
-
-    this.boostRings.forEach((ring) => {
-      if (ring.cooldown > 0) ring.cooldown -= dt;
-      ring.mesh.rotation.z += dt * 0.95;
-      if (ring.cooldown <= 0 && bot.position.distanceTo(ring.mesh.position) < 4.4) {
-        ring.cooldown = 3.0;
-        this.targetZ = Math.max(this.minZ, this.targetZ - 16);
-        this.callbacks.onBoostRing();
-      }
     });
 
     // Smooth Chase Camera behind ClayBot looking down the -Z runway
@@ -649,7 +713,7 @@ export class RunwayScene {
     if (nearest.id !== this.activeMilestoneId || atHorizon !== this.activeAtHorizon) {
       this.activeMilestoneId = nearest.id;
       this.activeAtHorizon = atHorizon;
-      this.callbacks.onActiveMilestoneChange(nearest, atHorizon);
+      this.callbacks?.onActiveMilestoneChange?.(nearest, atHorizon);
     }
 
     const progress = THREE.MathUtils.clamp(
@@ -657,7 +721,7 @@ export class RunwayScene {
       0,
       1
     );
-    this.callbacks.onTelemetry({
+    this.callbacks?.onTelemetry?.({
       z: this.currentZ,
       altitude: this.currentY,
       speed,
@@ -674,8 +738,6 @@ export class RunwayScene {
     this.botController.dispose();
     this.milestoneRefs.dispose();
     this.disposables.forEach((d) => d.dispose());
-    this.envRenderTarget?.dispose();
-    this.pmremGenerator.dispose();
     this.renderer.dispose();
     if (this.renderer.domElement.parentNode === this.container) {
       this.container.removeChild(this.renderer.domElement);

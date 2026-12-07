@@ -379,3 +379,49 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
 export const RUNWAY_STEP_Z = 48;
 export const HORIZON_GATE_Z =
   TIMELINE_MILESTONES[TIMELINE_MILESTONES.length - 1].z - 48;
+
+export interface BuildingFloor {
+  id: string;
+  floorNumber: number;
+  title: string;
+  client: string;
+  org?: string;
+  shortName?: string;
+  logoUrl?: string;
+  location?: string;
+  period?: string;
+  role: string;
+  headline?: string;
+  thanksNote?: string;
+  accentHex?: string;
+  deliverables: string[];
+  skillsLearned: string[];
+  stack: string[];
+}
+
+export const CORPORATE_FLOORS: BuildingFloor[] = [];
+
+export interface WallPlaque {
+  id: string;
+  title?: string;
+}
+
+export interface FloatingBook {
+  id: string;
+  title?: string;
+}
+
+export interface StoryChapter {
+  id: string;
+  title?: string;
+  subtitle?: string;
+  era?: string;
+  year?: string;
+  buildingName?: string;
+  splineT?: number;
+  colorHex?: string;
+  plaques?: WallPlaque[];
+  books?: FloatingBook[];
+}
+
+export const STORY_CHAPTERS: StoryChapter[] = [];
