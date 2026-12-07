@@ -463,17 +463,29 @@ export class RunwayScene {
     }
     const k = e.key.toLowerCase();
     this.keys[k] = true;
+    if (e.ctrlKey) this.keys['control'] = true;
+    if (e.shiftKey) this.keys['shift'] = true;
+
     if (k === 't') {
       const mode = this.toggleTheme();
       this.callbacks?.onThemeChange?.(mode);
     }
-    if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'control'].includes(k)) {
+
+    // Prevent browser native shortcuts (e.g. Ctrl+D bookmarking, Space scrolling)
+    if (
+      e.ctrlKey ||
+      e.metaKey ||
+      [' ', 'w', 'a', 's', 'd', 'c', 'q', 't', 'shift', 'control', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)
+    ) {
       e.preventDefault();
     }
   };
 
   private onKeyUp = (e: KeyboardEvent): void => {
-    this.keys[e.key.toLowerCase()] = false;
+    const k = e.key.toLowerCase();
+    this.keys[k] = false;
+    if (!e.ctrlKey) this.keys['control'] = false;
+    if (!e.shiftKey) this.keys['shift'] = false;
   };
 
   private onPointerDown = (e: PointerEvent): void => {
