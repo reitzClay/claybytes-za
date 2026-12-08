@@ -45,36 +45,38 @@ export function ClassicViewModal({
     >
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate-800 pb-8">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-            <img
-              src="/assets/Clay.jpg"
-              alt="Clayton Reitz"
-              className="h-56 w-56 sm:h-72 sm:w-72 rounded-full border-4 border-cyan-400/80 object-cover shadow-[0_0_40px_rgba(34,211,238,0.3)] shrink-0"
-            />
-            <div className="space-y-1.5">
-              <div className="font-mono text-sm tracking-[0.15em] text-cyan-400 uppercase">
-                Classic Scannable Timeline &amp; Recruiter CV
+        <div className="border-b border-slate-800 pb-8">
+          <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 text-center lg:text-left">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+              <img
+                src="/assets/Clay.jpg"
+                alt="Clayton Reitz"
+                className="h-56 w-56 sm:h-64 sm:w-64 rounded-full border-4 border-cyan-400/80 object-cover shadow-[0_0_40px_rgba(34,211,238,0.3)] shrink-0"
+              />
+              <div className="space-y-3 pt-2">
+                <div className="font-mono text-xs sm:text-sm tracking-[0.2em] text-cyan-400 uppercase">
+                  Classic Scannable Timeline &amp; Recruiter CV
+                </div>
+                <h1 className="text-2xl sm:text-4xl font-bold text-slate-100 leading-tight">
+                  {FOUNDER_PROFILE.founder} — {FOUNDER_PROFILE.role}
+                </h1>
+                <p className="text-sm sm:text-base text-slate-400 font-medium">
+                  {FOUNDER_PROFILE.experienceYears} &bull; {FOUNDER_PROFILE.location}
+                </p>
               </div>
-              <h1 className="text-3xl font-bold text-slate-100 sm:text-4xl">
-                {FOUNDER_PROFILE.founder} — {FOUNDER_PROFILE.role}
-              </h1>
-              <p className="text-base text-slate-400">
-                {FOUNDER_PROFILE.experienceYears} &bull; {FOUNDER_PROFILE.location}
-              </p>
             </div>
-          </div>
 
-          {!webglUnavailable && (
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-500/15 px-4 py-2.5 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
-            >
-              <X className="h-4 w-4" />
-              <span>Return to 3D Runway</span>
-            </button>
-          )}
+            {!webglUnavailable && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-500/15 px-4.5 py-2.5 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+              >
+                <X className="h-4 w-4" />
+                <span>Return to 3D Runway</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Bootcamp Hero Banner */}
