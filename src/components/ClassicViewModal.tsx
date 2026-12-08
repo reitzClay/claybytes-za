@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ExternalLink, Mail, MessageCircle, Plane, X } from 'lucide-react';
 import {
   FOUNDER_PROFILE,
@@ -8,6 +9,7 @@ import {
 interface ClassicViewModalProps {
   open: boolean;
   webglUnavailable?: boolean;
+  initialMilestoneId?: string | null;
   onClose: () => void;
   onInspectMilestone: (milestone: TimelineMilestone) => void;
   onFlyToMilestone: (id: string) => void;
@@ -16,10 +18,21 @@ interface ClassicViewModalProps {
 export function ClassicViewModal({
   open,
   webglUnavailable,
+  initialMilestoneId,
   onClose,
   onInspectMilestone,
   onFlyToMilestone,
 }: ClassicViewModalProps) {
+  useEffect(() => {
+    if (open && initialMilestoneId) {
+      const timer = setTimeout(() => {
+        const el = document.getElementById(`cv-card-${initialMilestoneId}`);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [open, initialMilestoneId]);
+
   if (!open) return null;
 
   const bootcamp = TIMELINE_MILESTONES.find((m) => m.id === '2026-dec-bootcamp')!;
@@ -128,6 +141,7 @@ export function ClassicViewModal({
           {TIMELINE_MILESTONES.map((m) => (
             <article
               key={m.id}
+              id={`cv-card-${m.id}`}
               style={{ borderColor: `${m.accentHex}55` }}
               className="flex flex-col justify-between rounded-2xl border bg-slate-900/75 p-5.5"
             >

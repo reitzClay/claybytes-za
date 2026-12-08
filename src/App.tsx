@@ -50,6 +50,7 @@ export function App() {
     null
   );
   const [returnToClassicOnClose, setReturnToClassicOnClose] = useState(false);
+  const [lastInspectedMilestoneId, setLastInspectedMilestoneId] = useState<string | null>(null);
   const [externalTermLog, setExternalTermLog] = useState<string | null>(null);
 
   const [controlsVisible, setControlsVisible] = useState(true);
@@ -280,8 +281,10 @@ export function App() {
       <ClassicViewModal
         open={classicOpen}
         webglUnavailable={webglUnavailable}
+        initialMilestoneId={lastInspectedMilestoneId}
         onClose={() => setClassicOpen(false)}
         onInspectMilestone={(m) => {
+          setLastInspectedMilestoneId(m.id);
           setClassicOpen(false);
           setReturnToClassicOnClose(true);
           setDrawerMilestone(m);
