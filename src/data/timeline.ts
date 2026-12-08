@@ -58,7 +58,7 @@ export const FOUNDER_PROFILE = {
     'https://wa.me/27791415159?text=Hi%20Clayton%2C%20I%20just%20flew%20through%20the%20ClayBytes%203D%20Runway%20and%20would%20like%20to%20connect.',
   bootcampWhatsappUrl:
     'https://wa.me/27791415159?text=Hi%20Clayton%2C%20I%20want%20to%20join%20the%201-Month%20ClayBytes%20Bootcamp%20(Dec%202026).',
-  emails: ['info@claybytes.co.za', 'reitzclayton@gmail.com'],
+  emails: ['info@claybytes.co.za'],
   primaryEmail: 'info@claybytes.co.za',
   cipcReg: '2026/960006/07',
   bbbee: 'Level 1 Contributor (135% Procurement Recognition, 100% Black Owned)',
