@@ -45,21 +45,21 @@ export function ClassicViewModal({
     >
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-5 border-b border-slate-800 pb-6">
-          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate-800 pb-8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             <img
               src="/assets/Clay.jpg"
               alt="Clayton Reitz"
-              className="h-40 w-40 sm:h-48 sm:w-48 rounded-full border-4 border-cyan-400/80 object-cover shadow-[0_0_30px_rgba(34,211,238,0.25)]"
+              className="h-56 w-56 sm:h-72 sm:w-72 rounded-full border-4 border-cyan-400/80 object-cover shadow-[0_0_40px_rgba(34,211,238,0.3)] shrink-0"
             />
-            <div>
+            <div className="space-y-1.5">
               <div className="font-mono text-sm tracking-[0.15em] text-cyan-400 uppercase">
                 Classic Scannable Timeline &amp; Recruiter CV
               </div>
-              <h1 className="text-2xl font-bold text-slate-100 sm:text-3xl">
+              <h1 className="text-3xl font-bold text-slate-100 sm:text-4xl">
                 {FOUNDER_PROFILE.founder} — {FOUNDER_PROFILE.role}
               </h1>
-              <p className="text-sm text-slate-400">
+              <p className="text-base text-slate-400">
                 {FOUNDER_PROFILE.experienceYears} &bull; {FOUNDER_PROFILE.location}
               </p>
             </div>
