@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ExternalLink, Mail, MessageCircle, Plane, X } from 'lucide-react';
 import {
   FOUNDER_PROFILE,
@@ -23,25 +23,25 @@ export function ClassicViewModal({
   onInspectMilestone,
   onFlyToMilestone,
 }: ClassicViewModalProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (open && initialMilestoneId) {
-      const timer = setTimeout(() => {
-        const el = document.getElementById(`cv-card-${initialMilestoneId}`);
-        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 150);
-      return () => clearTimeout(timer);
+      const el = document.getElementById(`cv-card-${initialMilestoneId}`);
+      el?.scrollIntoView({ behavior: 'auto', block: 'center' });
     }
   }, [open, initialMilestoneId]);
-
-  if (!open) return null;
 
   const bootcamp = TIMELINE_MILESTONES.find((m) => m.id === '2026-dec-bootcamp')!;
 
   return (
     <div
+      ref={containerRef}
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
-      className="custom-scroll fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 px-4 py-7 backdrop-blur-xl sm:px-8"
+      className={`custom-scroll fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 px-4 py-7 backdrop-blur-xl sm:px-8 ${
+        open ? 'block' : 'hidden'
+      }`}
     >
       <div className="mx-auto max-w-5xl">
         {/* Header */}
