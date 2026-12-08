@@ -1,4 +1,4 @@
-import { FileText, MessageCircle, Rocket, Sparkles } from 'lucide-react';
+import { FileText, Mail, MessageCircle, Rocket, Sparkles } from 'lucide-react';
 import { FOUNDER_PROFILE } from '../data/timeline';
 
 interface TopBarProps {
@@ -47,6 +47,14 @@ export function TopBar({
         >
           <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
           <span>WhatsApp</span>
+        </a>
+
+        <a
+          href={`mailto:${FOUNDER_PROFILE.primaryEmail}`}
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-400/25 bg-slate-950/80 px-3 py-2 font-mono text-xs text-slate-200 backdrop-blur-md transition hover:border-cyan-400/60 hover:text-cyan-300"
+        >
+          <Mail className="h-3.5 w-3.5 text-cyan-400" />
+          <span>Email</span>
         </a>
 
         <button

@@ -105,6 +105,13 @@ export function ClassicViewModal({
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Apply</span>
               </a>
+              <a
+                href={`mailto:${FOUNDER_PROFILE.primaryEmail}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-950/50 px-4.5 py-3 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-900/60"
+              >
+                <Mail className="h-4 w-4 text-cyan-400" />
+                <span>Email Me</span>
+              </a>
               <button
                 type="button"
                 onClick={() => onInspectMilestone(bootcamp)}
