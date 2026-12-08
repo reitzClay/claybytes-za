@@ -1,4 +1,4 @@
-import { FileText, Mail, MessageCircle, Rocket, Sparkles } from 'lucide-react';
+import { FileText, Mail, MessageCircle, Rocket } from 'lucide-react';
 import { FOUNDER_PROFILE } from '../data/timeline';
 
 interface TopBarProps {
@@ -13,21 +13,7 @@ export function TopBar({
   onToggleClassic,
 }: TopBarProps) {
   return (
-    <header className="pointer-events-none fixed top-3 left-3 right-3 z-20 flex flex-wrap items-start justify-between gap-2.5 sm:top-4 sm:left-4 sm:right-4">
-      {/* Brand Badge */}
-      <div className="pointer-events-auto max-w-[330px] rounded-xl border border-slate-400/20 border-l-4 border-l-cyan-400 bg-slate-950/80 px-3.5 py-2.5 backdrop-blur-md shadow-xl">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-cyan-400 uppercase">
-          <Sparkles className="h-3 w-3" />
-          <span>ClayBytes // Sky-Runway v2</span>
-        </div>
-        <h1 className="mt-0.5 text-sm font-bold text-slate-100 sm:text-base">
-          {FOUNDER_PROFILE.founder} — 15+ Yrs Systems &amp; AI
-        </h1>
-        <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-          {FOUNDER_PROFILE.location}
-        </p>
-      </div>
-
+    <header className="pointer-events-none fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-end gap-2.5 sm:top-4 sm:left-4 sm:right-4">
       {/* Primary Action Controls */}
       <div className="pointer-events-auto flex flex-wrap items-center gap-2">
         <button
