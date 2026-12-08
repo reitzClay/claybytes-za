@@ -37,16 +37,16 @@ export function ClassicViewModal({
             <img
               src="/assets/Clay.jpg"
               alt="Clayton Reitz"
-              className="h-14 w-14 rounded-full border-2 border-cyan-400/70 object-cover"
+              className="h-16 w-16 rounded-full border-2 border-cyan-400/70 object-cover"
             />
             <div>
-              <div className="font-mono text-[11px] tracking-[0.15em] text-cyan-400 uppercase">
+              <div className="font-mono text-sm tracking-[0.15em] text-cyan-400 uppercase">
                 Classic Scannable Timeline &amp; Recruiter CV
               </div>
-              <h1 className="text-xl font-bold text-slate-100 sm:text-2xl">
+              <h1 className="text-2xl font-bold text-slate-100 sm:text-3xl">
                 {FOUNDER_PROFILE.founder} — {FOUNDER_PROFILE.role}
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 {FOUNDER_PROFILE.experienceYears} &bull; {FOUNDER_PROFILE.location}
               </p>
             </div>
@@ -56,7 +56,7 @@ export function ClassicViewModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-500/15 px-4 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-500/15 px-4 py-2.5 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
             >
               <X className="h-4 w-4" />
               <span>Return to 3D Runway</span>
@@ -65,27 +65,27 @@ export function ClassicViewModal({
         </div>
 
         {/* Bootcamp Hero Banner */}
-        <section className="mt-6 rounded-2xl border border-emerald-500/45 bg-gradient-to-br from-emerald-950/55 via-slate-900/90 to-slate-950 p-5 sm:p-6">
+        <section className="mt-6 rounded-2xl border border-emerald-500/45 bg-gradient-to-br from-emerald-950/55 via-slate-900/90 to-slate-950 p-6 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+              <span className="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-1 font-mono text-xs font-bold text-emerald-300">
                 ★ PRIMARY FOCUS // DEC 2026 CLAYBYTES 1-MONTH BOOTCAMP (~R500 / ~€25)
               </span>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+              <h2 className="mt-2.5 text-2xl font-bold text-white sm:text-3xl">
                 Learn AI-Integrated IDE Engineering Backed by 15+ Years Senior Discipline
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2.5 text-base leading-relaxed text-slate-300">
                 Solving the industry crisis where junior developers are disappearing while empowering
                 business owners to own their web &amp; mobile presence.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               <a
                 href={FOUNDER_PROFILE.bootcampWhatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 font-mono text-xs font-bold text-emerald-950 transition hover:bg-emerald-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4.5 py-3 font-mono text-sm font-bold text-emerald-950 transition hover:bg-emerald-400"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Apply</span>
@@ -93,23 +93,23 @@ export function ClassicViewModal({
               <button
                 type="button"
                 onClick={() => onInspectMilestone(bootcamp)}
-                className="cursor-pointer rounded-xl border border-emerald-400/50 bg-slate-900/80 px-4 py-2.5 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-950"
+                className="cursor-pointer rounded-xl border border-emerald-400/50 bg-slate-900/80 px-4.5 py-3 font-mono text-sm font-semibold text-emerald-300 transition hover:bg-emerald-950"
               >
                 Full Syllabus
               </button>
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {bootcamp.bootcampWeeks?.map((w) => (
               <div
                 key={w.week}
-                className="rounded-xl border border-emerald-500/25 bg-slate-950/70 p-3.5"
+                className="rounded-xl border border-emerald-500/25 bg-slate-950/70 p-4"
               >
-                <div className="font-mono text-xs font-bold text-emerald-400">
+                <div className="font-mono text-sm font-bold text-emerald-400">
                   {w.week}: {w.title}
                 </div>
-                <ul className="mt-2 space-y-1 text-xs text-slate-300">
+                <ul className="mt-2.5 space-y-1.5 text-sm text-slate-300">
                   {w.outcomes.map((o) => (
                     <li key={o}>• {o}</li>
                   ))}
@@ -120,22 +120,22 @@ export function ClassicViewModal({
         </section>
 
         {/* Chronological Timeline Grid */}
-        <h2 className="mt-8 font-mono text-xs font-bold tracking-[0.16em] text-slate-400 uppercase">
+        <h2 className="mt-9 font-mono text-sm font-bold tracking-[0.16em] text-slate-400 uppercase">
           Chronological Career Runway (2012 → 2026 Dec)
         </h2>
 
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid gap-5 md:grid-cols-2">
           {TIMELINE_MILESTONES.map((m) => (
             <article
               key={m.id}
               style={{ borderColor: `${m.accentHex}55` }}
-              className="flex flex-col justify-between rounded-2xl border bg-slate-900/75 p-4.5"
+              className="flex flex-col justify-between rounded-2xl border bg-slate-900/75 p-5.5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span
                     style={{ color: m.accentHex }}
-                    className="font-mono text-[11px] font-bold uppercase"
+                    className="font-mono text-xs font-bold uppercase"
                   >
                     {m.era}
                   </span>
@@ -146,25 +146,25 @@ export function ClassicViewModal({
                         onFlyToMilestone(m.id);
                         onClose();
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-700 px-2.5 py-0.5 font-mono text-[10px] text-slate-300 transition hover:border-cyan-400 hover:text-cyan-300"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-700 px-3 py-1 font-mono text-xs text-slate-300 transition hover:border-cyan-400 hover:text-cyan-300"
                     >
-                      <Plane className="h-3 w-3" />
+                      <Plane className="h-3.5 w-3.5" />
                       <span>Fly Here</span>
                     </button>
                   )}
                 </div>
 
-                <h3 className="mt-1 text-base font-bold text-slate-100">{m.title}</h3>
-                <div className="text-xs font-medium text-slate-400">{m.subtitle}</div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">{m.summary}</p>
+                <h3 className="mt-1.5 text-lg font-bold text-slate-100">{m.title}</h3>
+                <div className="text-sm font-medium text-slate-400">{m.subtitle}</div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{m.summary}</p>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
-                <div className="flex flex-wrap gap-1">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800 pt-3.5">
+                <div className="flex flex-wrap gap-1.5">
                   {m.techStack.slice(0, 3).map((t) => (
                     <span
                       key={t}
-                      className="rounded bg-slate-950 px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                      className="rounded bg-slate-950 px-2 py-0.5 font-mono text-xs text-slate-300"
                     >
                       {t}
                     </span>
@@ -174,7 +174,7 @@ export function ClassicViewModal({
                   type="button"
                   onClick={() => onInspectMilestone(m)}
                   style={{ color: m.accentHex }}
-                  className="cursor-pointer font-mono text-xs font-semibold hover:underline"
+                  className="cursor-pointer font-mono text-sm font-semibold hover:underline"
                 >
                   Details →
                 </button>
@@ -184,12 +184,12 @@ export function ClassicViewModal({
         </div>
 
         {/* Contact & Corporate Disclosures */}
-        <footer className="mt-8 grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:grid-cols-2">
+        <footer className="mt-9 grid gap-5 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:grid-cols-2">
           <div>
-            <h3 className="font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase">
+            <h3 className="font-mono text-sm font-bold tracking-wider text-cyan-300 uppercase">
               Direct Contact &amp; Clibo AI
             </h3>
-            <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
               <li>
                 <strong>WhatsApp / Phone:</strong>{' '}
                 <a
@@ -207,10 +207,9 @@ export function ClassicViewModal({
                   href={`mailto:${FOUNDER_PROFILE.primaryEmail}`}
                   className="inline-flex items-center gap-1 text-cyan-300 hover:underline"
                 >
-                  <Mail className="h-3 w-3" />
+                  <Mail className="h-3.5 w-3.5" />
                   {FOUNDER_PROFILE.primaryEmail}
-                </a>{' '}
-                / {FOUNDER_PROFILE.emails[1]}
+                </a>
               </li>
               <li>
                 <strong>Clibo Android Beta:</strong>{' '}
@@ -220,17 +219,17 @@ export function ClassicViewModal({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-purple-300 hover:underline"
                 >
-                  Firebase App Distribution <ExternalLink className="h-3 w-3" />
+                  Firebase App Distribution <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-bold tracking-wider text-slate-400 uppercase">
+            <h3 className="font-mono text-sm font-bold tracking-wider text-slate-400 uppercase">
               Corporate &amp; Legal Registration
             </h3>
-            <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
               <li>
                 <strong>Entity:</strong> {FOUNDER_PROFILE.legalName}
               </li>
@@ -240,7 +239,7 @@ export function ClassicViewModal({
               <li>
                 <strong>B-BBEE:</strong> {FOUNDER_PROFILE.bbbee}
               </li>
-              <li className="pt-1 text-slate-400">
+              <li className="pt-1.5 text-slate-400">
                 <a href="/privacy.html" className="hover:text-cyan-300">
                   Privacy Policy
                 </a>{' '}

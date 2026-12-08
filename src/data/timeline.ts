@@ -50,9 +50,9 @@ export const FOUNDER_PROFILE = {
   legalName: 'ClayBytes (Pty) Ltd',
   domain: 'claybytes.co.za',
   founder: 'Clayton Reitz',
-  role: 'Senior Software Engineer & Architect',
+  role: 'Senior Software Engineer & Fractional CTO',
   experienceYears: '15+ years (since June 2012)',
-  location: 'Ceres / Western Cape, South Africa',
+  location: 'Ceres, 6835 / Western Cape, South Africa',
   whatsappNumber: '(+27) 79 141 5159',
   whatsappUrl:
     'https://wa.me/27791415159?text=Hi%20Clayton%2C%20I%20just%20flew%20through%20the%20ClayBytes%203D%20Runway%20and%20would%20like%20to%20connect.',
