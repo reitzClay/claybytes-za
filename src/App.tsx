@@ -28,12 +28,7 @@ export function App() {
   const sceneRef = useRef<RunwayScene | null>(null);
 
   const [webglUnavailable] = useState(() => !checkWebGLSupport());
-  const [classicOpen, setClassicOpen] = useState(() => {
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return !checkWebGLSupport() || reducedMotion;
-  });
+  const [classicOpen, setClassicOpen] = useState(() => !checkWebGLSupport());
 
   const [activeMilestone, setActiveMilestone] = useState<TimelineMilestone>(
     TIMELINE_MILESTONES[0]
@@ -220,14 +215,6 @@ export function App() {
         onSelectMilestone={handleJumpToId}
         onScrub={(p) => sceneRef.current?.setProgress(p)}
       />
-
-      {/* Subtle Controls Hint Pill (Desktop) */}
-      <div className="pointer-events-none fixed right-4 top-[76px] z-10 hidden rounded-lg border border-slate-400/20 bg-slate-950/75 px-3 py-1.5 font-mono text-[10.5px] text-slate-400 backdrop-blur-md xl:block">
-        <strong className="text-slate-200">Scroll / W↑</strong> Fly Forward &bull;{' '}
-        <strong className="text-slate-200">A/D</strong> Weave &bull;{' '}
-        <strong className="text-slate-200">Space/C</strong> Altitude &bull;{' '}
-        <strong className="text-slate-200">Drag</strong> Look
-      </div>
 
       {/* Bottom-Left Proximity Era Card */}
       <ZoneHudCard
