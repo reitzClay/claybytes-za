@@ -10,7 +10,6 @@ import { ZoneHudCard } from './components/ZoneHudCard';
 import { CliboTerminal } from './components/CliboTerminal';
 import { DetailDrawer } from './components/DetailDrawer';
 import { ClassicViewModal } from './components/ClassicViewModal';
-import { FlightControls } from './components/FlightControls';
 
 function checkWebGLSupport(): boolean {
   try {
@@ -131,10 +130,6 @@ export function App() {
     }
   };
 
-  const handleAdjustAltitude = (delta: number) => {
-    sceneRef.current?.adjustAltitude(delta);
-  };
-
   return (
     <main className="relative h-full w-full overflow-hidden bg-[#040710]">
       {/* 3D Sky-Runway Canvas Container */}
@@ -251,12 +246,6 @@ export function App() {
         onJumpToId={handleJumpToId}
         onOpenDrawer={handleOpenDrawerById}
         onOpenClassic={() => setClassicOpen(true)}
-      />
-
-      {/* Flight Altitude Controls (Ascend / Descend) */}
-      <FlightControls
-        onAscend={() => handleAdjustAltitude(4)}
-        onDescend={() => handleAdjustAltitude(-4)}
       />
 
       {/* Slide-Over Detail Drawer */}
