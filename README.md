@@ -1,6 +1,6 @@
 # ClayBytes.github.io
 
-ClayBytes is a senior IT consultancy based in the Netherlands, specializing in enterprise engineering, fullstack development, and AI‑driven automation. This repository contains the source code for **ClayBytes.nl**, the public website that represents the consultancy and its long‑term mission.
+ClayBytes is a senior IT consultancy based in South Africa, specializing in enterprise engineering, fullstack development, and AI‑driven automation. This repository contains the source code for **ClayBytes.nl**, the public website that represents the consultancy and its long‑term mission.
 
 ## About ClayBytes
 ClayBytes is the professional home of **Clayton Reitz**, a senior fullstack engineer and agentic AI architect with more than 15 years of experience across backend systems, modern frontends, and intelligent automation. The consultancy delivers high‑performance engineering for Dutch MKB clients and international partners.

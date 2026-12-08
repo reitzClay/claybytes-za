@@ -232,11 +232,10 @@ export function ClassicViewModal({
             </h3>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
               <li>
-                <strong>Entity:</strong> {FOUNDER_PROFILE.legalName} (SA) &bull; {FOUNDER_PROFILE.euDomain} (EU)
+                <strong>Entity:</strong> {FOUNDER_PROFILE.legalName}
               </li>
               <li>
-                <strong>CIPC:</strong> {FOUNDER_PROFILE.cipcReg} &bull; <strong>KVK:</strong>{' '}
-                {FOUNDER_PROFILE.kvkReg}
+                <strong>CIPC:</strong> {FOUNDER_PROFILE.cipcReg}
               </li>
               <li>
                 <strong>B-BBEE:</strong> {FOUNDER_PROFILE.bbbee}

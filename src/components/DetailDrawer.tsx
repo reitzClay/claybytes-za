@@ -199,8 +199,7 @@ export function DetailDrawer({ milestone, onClose }: DetailDrawerProps) {
         <div className="mt-6 flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-[11px] text-slate-400">
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
           <span>
-            {FOUNDER_PROFILE.legalName} • CIPC {FOUNDER_PROFILE.cipcReg} • KVK {FOUNDER_PROFILE.kvkReg} •{' '}
-            {FOUNDER_PROFILE.bbbee}
+            {FOUNDER_PROFILE.legalName} • CIPC {FOUNDER_PROFILE.cipcReg} • {FOUNDER_PROFILE.bbbee}
           </span>
         </div>
       </aside>

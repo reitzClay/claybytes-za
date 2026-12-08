@@ -49,20 +49,18 @@ export const FOUNDER_PROFILE = {
   brand: 'ClayBytes',
   legalName: 'ClayBytes (Pty) Ltd',
   domain: 'claybytes.co.za',
-  euDomain: 'claybytes.nl',
   founder: 'Clayton Reitz',
   role: 'Senior Software Engineer & Architect',
   experienceYears: '15+ years (since June 2012)',
-  location: 'Ceres / Western Cape, South Africa (SA ↔ NL)',
+  location: 'Ceres / Western Cape, South Africa',
   whatsappNumber: '(+27) 79 141 5159',
   whatsappUrl:
     'https://wa.me/27791415159?text=Hi%20Clayton%2C%20I%20just%20flew%20through%20the%20ClayBytes%203D%20Runway%20and%20would%20like%20to%20connect.',
   bootcampWhatsappUrl:
     'https://wa.me/27791415159?text=Hi%20Clayton%2C%20I%20want%20to%20join%20the%201-Month%20ClayBytes%20Bootcamp%20(Dec%202026).',
-  emails: ['info@claybytes.co.za', 'info@claybytes.nl', 'reitzclayton@gmail.com'],
+  emails: ['info@claybytes.co.za', 'reitzclayton@gmail.com'],
   primaryEmail: 'info@claybytes.co.za',
   cipcReg: '2026/960006/07',
-  kvkReg: '99562480',
   bbbee: 'Level 1 Contributor (135% Procurement Recognition, 100% Black Owned)',
   cliboPlayStoreUrl:
     'https://appdistribution.firebase.google.com/testerapps/1:277710406862:android:1ee59fd110def5f237bc9f/releases/6dl4ukp7aqvt0',
