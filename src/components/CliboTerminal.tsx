@@ -106,14 +106,14 @@ export function CliboTerminal({
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open Clibo AI Co-Pilot"
-          className="relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-purple-400/70 bg-gradient-to-br from-purple-600 to-indigo-950 text-white shadow-[0_0_24px_rgba(168,85,247,0.55)] transition hover:scale-105"
+          className="relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border border-purple-400/70 bg-gradient-to-br from-purple-600 to-indigo-950 text-white shadow-[0_0_32px_rgba(168,85,247,0.65)] transition hover:scale-105"
         >
           <img
             src="/assets/claybytes_minimal.png"
             alt="ClayBytes Clibo"
-            className="h-8 w-8 object-contain"
+            className="h-14 w-14 object-contain brightness-0 invert"
           />
-          <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-slate-950" />
+          <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-slate-950" />
         </button>
       )}
 
