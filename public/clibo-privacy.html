@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8" />
@@ -8,123 +8,90 @@
         content="Clibo AI Companion Privacybeleid – Informatie over gegevensverwerking, lokale versleutelde opslag, AI-routing en privacy-beveiliging voor nl.claybytes.clibo.">
     <title>Clibo AI Companion Privacybeleid – ClayBytes</title>
 
-    <script>
-        document.documentElement.classList.add('no-transition');
-        (function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-        window.addEventListener('load', () => {
-            document.documentElement.classList.remove('no-transition');
-        });
-    </script>
-
-    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
 </head>
 
-<body>
-
-    <div class="utility-bar">
-        <button id="dark-toggle" aria-label="Toggle dark mode">🌙</button>
-
-        <ul class="menu" style="list-style-type:none; margin:0; padding:0; display:flex; gap:10px;">
-            <li><a href="clibo-privacy-en.html">EN</a></li>
-        </ul>
-    </div>
-
-    <header>
-        <nav>
-            <div class="container nav-container">
-                <a href="https://claybytes.co.za/index.html" class="logo">
-                    <img src="assets/claybytes_mono.png" alt="ClayBytes Logo" />
-                </a>
-
-                <ul class="menu">
-                    <li><a href="https://claybytes.co.za/index.html">Home</a></li>
-                    <li><a href="https://claybytes.co.za/apps.html" class="active">Apps</a></li>
-                    <li><a href="https://claybytes.co.za/bootcamp.html">Bootcamp</a></li>
-                    <li><a href="https://claybytes.co.za/over-ons.html">Over mij</a></li>
-                    <li><a href="https://claybytes.co.za/contact.html">Contact mij</a></li>
-                    <li><a href="https://claybytes.co.za/privacy.html">Privacy</a></li>
-                    <li><a href="https://claybytes.co.za/voorwaarden.html">Voorwaarden</a></li>
-                </ul>
+<body class="bg-[#040710] text-slate-100 min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-200">
+    <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <!-- Top Navigation / Back Button -->
+        <div class="flex items-center justify-between border-b border-slate-800 pb-6 mb-8">
+            <div class="flex items-center gap-3">
+                <img src="assets/claybytes_mono.png" alt="ClayBytes Logo" class="h-10 w-auto object-contain" />
+                <span class="font-mono text-xs tracking-wider text-purple-400 uppercase">Clibo AI // Privacy &amp; Security</span>
             </div>
-        </nav>
-    </header>
-
-    <section class="page-section">
-        <h1>Clibo AI Companion Privacybeleid</h1>
-        <p class="page-intro">Pakket: <code>nl.claybytes.clibo</code> • Laatst bijgewerkt: oktober 2026</p>
-
-        <div class="info-block">
-            <h2>1. Overzicht</h2>
-            <p>
-                ClayBytes (<a href="https://claybytes.co.za/">https://claybytes.co.za/</a>) respecteert jouw privacy en stelt gegevensbescherming voorop. Dit privacybeleid beschrijft hoe <strong>Clibo AI Companion</strong> (mobiele en desktopapplicatie, zwevend overlaysysteem en backend-proxy) jouw gegevens verzamelt, gebruikt en beschermt.
-            </p>
-
-            <h2>2. Verwerkte Gegevens</h2>
-            <p>
-                Om context-bewuste AI-assistentie te bieden, verwerkt Clibo de volgende categorieën informatie:
-            </p>
-            <ul>
-                <li><strong>Authenticatiegegevens:</strong> Naam, e-mailadres en profielidentificatoren via Google Sign-In of enterprise-login.</li>
-                <li><strong>Gebruiks- & Verbruiksmetrieken:</strong> Aantal verzoeken, tokenstatistieken, limietstatus en tier-guardrails beveiligd beheerd via de Backend API Gateway.</li>
-                <li><strong>Chatinteracties & Prompts:</strong> Vragen, context en AI-antwoorden die naar geselecteerde AI-providers worden gestuurd (Google Gemini, OpenAI, Anthropic, of jouw lokale Ollama instantie) geregistreerd voor veiligheid, naleving en kwaliteitsbewaking.</li>
-                <li><strong>Schermopnamedata (Opt-In):</strong> Wanneer je schermanalyse activeert, maakt Clibo met jouw expliciete toestemming een tijdelijke schermafbeelding. Deze wordt vluchtig verwerkt en nooit verkocht of gebruikt voor training van externe AI-modellen.</li>
-            </ul>
-
-            <h2>3. Veilige Lokale Opslag</h2>
-            <p>
-                Gevoelige informatie — zoals lokale voorkeuren, sessietokens en Bring-Your-Own-Key (BYOK) API-sleutels — wordt beveiligd en versleuteld opgeslagen op jouw eigen apparaat.
-            </p>
-
-            <h2>4. Gegevensdelen & Naleving</h2>
-            <p>
-                ClayBytes verkoopt of deelt jouw persoonsgegevens <strong>niet</strong> voor commerciële of advertentiedoeleinden. Gegevens worden verwerkt op beveiligde cloudinfrastructuur en alleen verstrekt indien wettelijk verplicht.
-            </p>
-
-            <h2>5. Jouw Rechten</h2>
-            <p>
-                Onder de AVG (GDPR) heb je het recht om:
-            </p>
-            <ul>
-                <li>Inzage te vragen in je account- en gebruiksgegevens.</li>
-                <li>Correctie of volledige verwijdering van je account en opgeslagen gegevens aan te vragen.</li>
-                <li>Machtigingen voor de systeemoverlay of schermopname op elk moment in te trekken via jouw Android-instellingen.</li>
-            </ul>
-            <p>
-                Neem voor privacyvragen contact op via <a href="mailto:info@claybytes.co.za">info@claybytes.co.za</a> of bezoek <a href="https://claybytes.co.za/">https://claybytes.co.za/</a>.
-            </p>
-
-            <h2>6. Contact & Ontwikkelaar</h2>
-            <p>
-                <strong>ClayBytes (Clayton Reitz)</strong><br />
-                Ceres, Wes-Kaap, Suid-Afrika<br />
-                Reg No: 2026/960006/07<br />
-                E-mail: <a href="mailto:info@claybytes.co.za">info@claybytes.co.za</a><br />
-                Web: <a href="https://claybytes.co.za/clibo.html">https://claybytes.co.za/clibo.html</a>
-            </p>
+            <a href="index.html" class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-purple-400/60 bg-purple-500/15 px-4 py-2.5 font-mono text-xs font-semibold text-purple-200 transition hover:bg-purple-500/25">
+                <span>← Back to CV / Runway</span>
+            </a>
         </div>
-    </section>
 
-    <footer>
-        <div class="container">
-            <p>ClayBytes (Pty) Ltd — Reg No: 2026/960006/07</p>
-            <p>&copy; 2026 ClayBytes. Alle rechten voorbehouden.</p>
-            <ul class="menu" style="list-style-type:none; margin:0; padding:0; display:flex; justify-content:center;">
-                <li><a href="https://claybytes.co.za/contact.html">Contact</a></li>
-                <li><a href="clibo-privacy.html" class="active">Clibo Privacy</a></li>
-                <li><a href="clibo-terms.html">Clibo Voorwaarden</a></li>
-            </ul>
-        </div>
-    </footer>
+        <main class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 sm:p-10 shadow-2xl backdrop-blur-xl space-y-6 text-slate-300">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white font-mono">Clibo AI Companion Privacy Policy</h1>
+            <p class="font-mono text-xs text-purple-400">Package: <code class="text-purple-300">nl.claybytes.clibo</code> • Last updated: October 2026</p>
 
-    <script type="text/javascript" id="hs-script-loader" async defer
-        src="//js-eu1.hs-scripts.com/147670991.js"></script>
-    <script src="/assets/theme.js"></script>
+            <div class="space-y-6 text-sm leading-relaxed">
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">1. Overview</h2>
+                    <p>
+                        ClayBytes (<a href="https://claybytes.co.za/" class="text-purple-400 hover:underline">https://claybytes.co.za/</a>) respects your privacy and prioritizes data security. This privacy policy describes how <strong>Clibo AI Companion</strong> (mobile and desktop application, floating overlay system, and backend proxy) collects, uses, and protects your information.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">2. Data Processed</h2>
+                    <p class="mb-2">To provide context-aware AI assistance, Clibo processes the following categories of information:</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Authentication Data:</strong> Name, email address, and profile identifiers via Google Sign-In or enterprise login.</li>
+                        <li><strong>Usage &amp; Consumption Metrics:</strong> Request counts, token statistics, tier limits, and guardrails managed securely via the Backend API Gateway.</li>
+                        <li><strong>Chat Interactions &amp; Prompts:</strong> Questions, context, and AI responses sent to selected AI providers (Google Gemini, OpenAI, Anthropic, or your local Ollama instance) logged for safety, compliance, and quality assurance.</li>
+                        <li><strong>Screen Capture Data (Opt-In):</strong> When you invoke screen analysis, Clibo captures a temporary screenshot with your explicit consent. This is processed ephemerally and never sold or used for training external AI models.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">3. Secure Local Storage</h2>
+                    <p>
+                        Sensitive information — such as local preferences, session tokens, and Bring-Your-Own-Key (BYOK) API keys — is secured and encrypted on your own device.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">4. Data Sharing &amp; Compliance</h2>
+                    <p>
+                        ClayBytes does <strong>not</strong> sell or share your personal data for commercial or advertising purposes. Data is processed on secure cloud infrastructure and only disclosed if required by law.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">5. Your Rights</h2>
+                    <p class="mb-2">Under GDPR / POPIA compliance frameworks, you have the right to:</p>
+                    <ul class="list-disc pl-5 space-y-1 mb-2">
+                        <li>Request access to your account and usage data.</li>
+                        <li>Request correction or complete deletion of your account and stored data.</li>
+                        <li>Revoke permissions for the system overlay or screen capture at any time via your device settings.</li>
+                    </ul>
+                    <p>
+                        For privacy inquiries, contact <a href="mailto:info@claybytes.co.za" class="text-purple-400 hover:underline">info@claybytes.co.za</a>.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold text-slate-100 font-mono mb-2">6. Contact &amp; Developer</h2>
+                    <p>
+                        <strong>ClayBytes (Clayton Reitz)</strong><br />
+                        Ceres, Western Cape, South Africa<br />
+                        Reg No: 2026/960006/07<br />
+                        Email: <a href="mailto:info@claybytes.co.za" class="text-purple-400 hover:underline">info@claybytes.co.za</a><br />
+                        Web: <a href="https://claybytes.co.za/" class="text-purple-400 hover:underline">https://claybytes.co.za/</a>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
 </body>
 
 </html>
