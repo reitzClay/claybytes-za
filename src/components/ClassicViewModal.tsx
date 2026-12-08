@@ -32,12 +32,12 @@ export function ClassicViewModal({
     >
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
-          <div className="flex items-center gap-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-5 border-b border-slate-800 pb-6">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
             <img
               src="/assets/Clay.jpg"
               alt="Clayton Reitz"
-              className="h-16 w-16 rounded-full border-2 border-cyan-400/70 object-cover"
+              className="h-40 w-40 sm:h-48 sm:w-48 rounded-full border-4 border-cyan-400/80 object-cover shadow-[0_0_30px_rgba(34,211,238,0.25)]"
             />
             <div>
               <div className="font-mono text-sm tracking-[0.15em] text-cyan-400 uppercase">
