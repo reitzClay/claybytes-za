@@ -243,21 +243,32 @@ export function ClassicViewModal({
 
           <div>
             <h3 className="font-mono text-sm font-bold tracking-wider text-slate-400 uppercase">
-              Legal &amp; Policies
+              Corporate &amp; Legal Registration
             </h3>
-            <div className="mt-3 text-sm text-slate-300">
-              <a href="/privacy.html" className="hover:text-cyan-300">
-                Privacy Policy
-              </a>{' '}
-              &bull;{' '}
-              <a href="/terms.html" className="hover:text-cyan-300">
-                Terms of Service
-              </a>{' '}
-              &bull;{' '}
-              <a href="/clibo-privacy.html" className="hover:text-cyan-300">
-                Clibo Privacy
-              </a>
-            </div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <li>
+                <strong>Entity:</strong> {FOUNDER_PROFILE.legalName}
+              </li>
+              <li>
+                <strong>CIPC:</strong> {FOUNDER_PROFILE.cipcReg}
+              </li>
+              <li>
+                <strong>B-BBEE:</strong> {FOUNDER_PROFILE.bbbee}
+              </li>
+              <li className="pt-2 text-slate-400">
+                <a href="/privacy.html" className="hover:text-cyan-300">
+                  Privacy Policy
+                </a>{' '}
+                &bull;{' '}
+                <a href="/terms.html" className="hover:text-cyan-300">
+                  Terms of Service
+                </a>{' '}
+                &bull;{' '}
+                <a href="/clibo-privacy.html" className="hover:text-cyan-300">
+                  Clibo Privacy
+                </a>
+              </li>
+            </ul>
           </div>
         </footer>
       </div>
