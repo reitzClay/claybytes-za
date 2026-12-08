@@ -1,15 +1,15 @@
-import { ExternalLink, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { FOUNDER_PROFILE, type TimelineMilestone } from '../data/timeline';
 
 interface DetailDrawerProps {
   milestone: TimelineMilestone | null;
   onClose: () => void;
+  onBackToClassic?: () => void;
 }
 
-export function DetailDrawer({ milestone, onClose }: DetailDrawerProps) {
+export function DetailDrawer({ milestone, onClose, onBackToClassic }: DetailDrawerProps) {
   if (!milestone) return null;
 
-  const isBootcamp = milestone.id === '2026-dec-bootcamp';
   const isClibo = milestone.id === '2026-clibo';
 
   return (
@@ -37,14 +37,25 @@ export function DetailDrawer({ milestone, onClose }: DetailDrawerProps) {
             </h2>
             <p className="mt-1 text-sm text-slate-400">{milestone.subtitle}</p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close details drawer"
-            className="cursor-pointer rounded-lg border border-slate-700 p-2 text-slate-300 transition hover:border-cyan-400 hover:text-white"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            {onBackToClassic && (
+              <button
+                type="button"
+                onClick={onBackToClassic}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-cyan-400/50 bg-cyan-500/15 px-3 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+              >
+                <span>← Back to CV</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close details drawer"
+              className="cursor-pointer rounded-lg border border-slate-700 p-2 text-slate-300 transition hover:border-cyan-400 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-slate-200">
@@ -99,101 +110,28 @@ export function DetailDrawer({ milestone, onClose }: DetailDrawerProps) {
           </div>
         )}
 
-        {/* Enterprise Case Studies */}
-        {milestone.caseStudies && (
-          <div className="mt-5 space-y-3">
-            <h3 className="font-mono text-xs font-bold tracking-wider text-sky-300 uppercase">
-              Verified Production Case Studies
+        {/* Clibo App Tester CTA */}
+        {isClibo && (
+          <div className="mt-5 rounded-xl border border-purple-500/30 bg-purple-950/20 p-4">
+            <h3 className="font-mono text-xs font-bold tracking-wider text-purple-300 uppercase">
+              Clibo AI Companion (Android APK Tester)
             </h3>
-            {milestone.caseStudies.map((cs) => (
-              <div
-                key={cs.org}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 p-4"
+            <p className="mt-2 text-xs text-slate-300">
+              Floating system overlay assistant (<code className="text-purple-200">nl.claybytes.clibo</code>) with multimodal screen analysis, encrypted local memory, and Java 21 / Spring Boot 4 / Flutter architecture.
+            </p>
+            <div className="mt-3">
+              <a
+                href={FOUNDER_PROFILE.cliboPlayStoreUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-purple-500/50 bg-purple-950/50 px-4 py-2.5 font-mono text-xs font-semibold text-purple-200 transition hover:bg-purple-900/60"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-sm font-bold text-slate-100">{cs.org}</h4>
-                  <span className="font-mono text-[11px] text-slate-400">{cs.period}</span>
-                </div>
-                <div className="mt-0.5 text-xs font-medium text-cyan-300">
-                  {cs.role} • {cs.location}
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  {cs.impact}
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {cs.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[10px] text-slate-300"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+                <ExternalLink className="h-4 w-4" />
+                <span>Clibo Android Tester Link</span>
+              </a>
+            </div>
           </div>
         )}
-
-        {/* Tech Stack */}
-        <div className="mt-5">
-          <h3 className="font-mono text-xs font-bold tracking-wider text-slate-400 uppercase">
-            Era Technology Stack
-          </h3>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {milestone.techStack.map((t) => (
-              <span
-                key={t}
-                className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-200"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* CTAs */}
-        <div className="mt-6 flex flex-wrap gap-2.5 border-t border-slate-800 pt-5">
-          <a
-            href={
-              isBootcamp
-                ? FOUNDER_PROFILE.bootcampWhatsappUrl
-                : FOUNDER_PROFILE.whatsappUrl
-            }
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 font-mono text-xs font-bold text-emerald-950 transition hover:bg-emerald-400"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>
-              {isBootcamp ? 'Apply on WhatsApp (+27 79 141 5159)' : 'WhatsApp Clayton'}
-            </span>
-          </a>
-
-          <a
-            href={`mailto:${FOUNDER_PROFILE.primaryEmail}?subject=${encodeURIComponent(
-              isBootcamp
-                ? 'ClayBytes 1-Month Bootcamp Application (Dec 2026)'
-                : `ClayBytes Inquiry — ${milestone.title}`
-            )}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 transition hover:border-cyan-400"
-          >
-            <Mail className="h-4 w-4 text-cyan-400" />
-            <span>{FOUNDER_PROFILE.primaryEmail}</span>
-          </a>
-
-          {isClibo && (
-            <a
-              href={FOUNDER_PROFILE.cliboPlayStoreUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-purple-500/50 bg-purple-950/50 px-4 py-2.5 font-mono text-xs font-semibold text-purple-200 transition hover:bg-purple-900/60"
-            >
-              <ExternalLink className="h-4 w-4" />
-              <span>Clibo Android Tester Link</span>
-            </a>
-          )}
-        </div>
 
         {/* Legal Footer */}
         <div className="mt-6 flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-[11px] text-slate-400">

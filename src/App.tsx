@@ -49,6 +49,7 @@ export function App() {
   const [drawerMilestone, setDrawerMilestone] = useState<TimelineMilestone | null>(
     null
   );
+  const [returnToClassicOnClose, setReturnToClassicOnClose] = useState(false);
   const [externalTermLog, setExternalTermLog] = useState<string | null>(null);
 
   const [controlsVisible, setControlsVisible] = useState(true);
@@ -260,7 +261,19 @@ export function App() {
       {/* Slide-Over Detail Drawer */}
       <DetailDrawer
         milestone={drawerMilestone}
-        onClose={() => setDrawerMilestone(null)}
+        onClose={() => {
+          setDrawerMilestone(null);
+          setReturnToClassicOnClose(false);
+        }}
+        onBackToClassic={
+          returnToClassicOnClose
+            ? () => {
+                setDrawerMilestone(null);
+                setReturnToClassicOnClose(false);
+                setClassicOpen(true);
+              }
+            : undefined
+        }
       />
 
       {/* Classic 2D Timeline & CV Modal */}
@@ -270,6 +283,7 @@ export function App() {
         onClose={() => setClassicOpen(false)}
         onInspectMilestone={(m) => {
           setClassicOpen(false);
+          setReturnToClassicOnClose(true);
           setDrawerMilestone(m);
         }}
         onFlyToMilestone={handleJumpToId}
