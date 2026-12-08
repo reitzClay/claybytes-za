@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Send, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import type { TimelineMilestone } from '../data/timeline';
 import { executeCliboCommand } from '../services/cliboService';
 
@@ -108,7 +108,11 @@ export function CliboTerminal({
           aria-label="Open Clibo AI Co-Pilot"
           className="relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-purple-400/70 bg-gradient-to-br from-purple-600 to-indigo-950 text-white shadow-[0_0_24px_rgba(168,85,247,0.55)] transition hover:scale-105"
         >
-          <Bot className="h-6 w-6 text-purple-100" />
+          <img
+            src="/assets/claybytes_minimal.png"
+            alt="ClayBytes Clibo"
+            className="h-8 w-8 object-contain"
+          />
           <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-slate-950" />
         </button>
       )}
