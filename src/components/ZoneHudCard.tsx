@@ -1,4 +1,5 @@
-import { ArrowRight, Compass, Layers, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronUp, Compass, Layers, MessageCircle } from 'lucide-react';
 import { FOUNDER_PROFILE, type TimelineMilestone } from '../data/timeline';
 import type { TelemetrySnapshot } from '../world/RunwayScene';
 
@@ -17,6 +18,7 @@ export function ZoneHudCard({
   onInspect,
   onJumpToBootcamp,
 }: ZoneHudCardProps) {
+  const [collapsed, setCollapsed] = useState(false);
   const borderColor = atHorizon ? '#22d3ee' : milestone.accentHex;
   const badgeText = atHorizon
     ? 'HORIZON GATE // 2027 JAN...'
@@ -33,34 +35,49 @@ export function ZoneHudCard({
       style={{ borderColor }}
       className="pointer-events-auto fixed bottom-3 left-3 z-20 w-[min(365px,calc(100vw-88px))] rounded-2xl border bg-slate-950/82 p-3.5 backdrop-blur-md shadow-2xl transition-colors duration-300 sm:bottom-4 sm:left-4 sm:w-[385px] sm:p-4"
     >
-      <div
-        style={{ color: borderColor }}
-        className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
-      >
-        <Compass className="h-3 w-3 shrink-0" />
-        <span className="truncate">{badgeText}</span>
+      <div className="flex items-center justify-between gap-2">
+        <div
+          style={{ color: borderColor }}
+          className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+        >
+          <Compass className="h-3 w-3 shrink-0" />
+          <span className="truncate">{badgeText}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? 'Expand zone card' : 'Collapse zone card'}
+          className="cursor-pointer rounded p-1 text-slate-400 transition hover:text-white"
+        >
+          {collapsed ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </button>
       </div>
 
       <h2 className="mt-1 text-base font-bold text-slate-100 sm:text-lg">
         {title}
       </h2>
 
-      <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
-        {desc}
-      </p>
+      {!collapsed && (
+        <>
+          <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+            {desc}
+          </p>
 
-      {/* Stack preview pills */}
-      {!atHorizon && (
-        <div className="mt-2.5 hidden flex-wrap gap-1.5 sm:flex">
-          {milestone.techStack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 font-mono text-[10px] text-slate-300"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+          {/* Stack preview pills */}
+          {!atHorizon && (
+            <div className="mt-2.5 hidden flex-wrap gap-1.5 sm:flex">
+              {milestone.techStack.slice(0, 4).map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       {/* Telemetry + Actions */}

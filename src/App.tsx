@@ -202,13 +202,13 @@ export function App() {
       )}
 
       {/* Top HUD */}
-      {!hudHidden && (
-        <TopBar
-          classicOpen={classicOpen}
-          onJumpToBootcamp={handleJumpToBootcamp}
-          onToggleClassic={setClassicOpen}
-        />
-      )}
+      <TopBar
+        classicOpen={classicOpen}
+        hudHidden={hudHidden}
+        onToggleHud={() => setHudHidden(!hudHidden)}
+        onJumpToBootcamp={handleJumpToBootcamp}
+        onToggleClassic={setClassicOpen}
+      />
 
       {/* Year Scrubber */}
       {!hudHidden && (
@@ -231,16 +231,6 @@ export function App() {
           onJumpToBootcamp={handleJumpToBootcamp}
         />
       )}
-
-      {/* HUD Hide/Show Toggle Button */}
-      <button
-        type="button"
-        onClick={() => setHudHidden(!hudHidden)}
-        aria-label={hudHidden ? 'Show HUD' : 'Hide HUD'}
-        className="pointer-events-auto fixed right-20 bottom-3 z-30 flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/88 px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-300 shadow-xl backdrop-blur-md transition hover:border-cyan-400 hover:text-cyan-200 sm:right-22 sm:bottom-4"
-      >
-        <span>{hudHidden ? '👁 Show HUD' : '👁 Hide HUD'}</span>
-      </button>
 
       {/* Bottom-Right Clibo Terminal (Floating Orb on Mobile) */}
       <CliboTerminal

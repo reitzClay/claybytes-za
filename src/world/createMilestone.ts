@@ -302,7 +302,7 @@ export function createMilestoneStructure(
     }
 
     case 'corporate': {
-      // 33-Floor European Corporate Canyon flanking BOTH sides of the highway
+      // European Enterprise buildings flanking BOTH sides of the highway
       const winTex = track(createWindowTexture('#38bdf8', '#07223a'));
       const towerMat = track(
         new THREE.MeshStandardMaterial({

@@ -39,7 +39,7 @@ export function BuildingExplorer({
     <section
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
-      aria-label="33-Floor Corporate Building Explorer"
+      aria-label="European Enterprise Building Explorer"
       className="pointer-events-auto fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-2xl flex-col gap-2 md:inset-x-auto md:right-4 md:bottom-4 md:w-[440px]"
     >
       <div className="flex items-center justify-between gap-2 rounded-2xl border border-sky-400/35 bg-slate-950/90 px-3 py-2 backdrop-blur-lg shadow-xl">

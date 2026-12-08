@@ -18,7 +18,7 @@ export function TimelineScrubber({
   return (
     <nav
       aria-label="Chronological Career Timeline"
-      className="pointer-events-auto fixed top-3 left-3 z-20 flex w-[min(94vw,520px)] flex-col gap-1.5 rounded-2xl border border-slate-400/20 bg-slate-950/85 px-3 py-2 backdrop-blur-md shadow-xl sm:top-4 sm:left-4 sm:w-auto sm:max-w-[520px]"
+      className="pointer-events-auto fixed top-14 left-3 right-3 z-20 flex flex-col gap-1.5 rounded-2xl border border-slate-400/20 bg-slate-950/85 px-3 py-2 backdrop-blur-md shadow-xl sm:top-4 sm:left-4 sm:right-auto sm:w-auto sm:max-w-[520px]"
     >
       <div className="flex items-center justify-between gap-1 overflow-x-auto pb-0.5">
         {TIMELINE_MILESTONES.map((m) => {

@@ -205,8 +205,8 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     era: '2022–2025',
     shortLabel: '2022–25',
     terminalPath: '2022-2025-corporate-33f',
-    badge: 'MILESTONE 04 // 33-FLOOR EUROPEAN CANYON',
-    title: '33-Floor European Corporate Canyon',
+    badge: 'MILESTONE 04 // EUROPEAN ENTERPRISE & PUBLIC SECTOR',
+    title: 'European Enterprise & Public Sector',
     subtitle: 'ABB • Omnia • Gardsign • Belastingdienst • DICTU',
     summary:
       'High-compliance engineering across the Netherlands: EV charging R&D at ABB, Angular 14 rewrites at Omnia, Quarkus/K8s at Gardsign, Dutch Tax Authority OpenShift systems, and DICTU Spring Batch.',

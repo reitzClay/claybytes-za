@@ -75,7 +75,7 @@ export async function executeCliboCommand(
     return {
       jumpToId: '2022-corporate',
       lines: [
-        { text: 'Warping to Z = -165 // 33-Floor European Corporate Canyon...', tone: 'ok' },
+        { text: 'Warping to Z = -165 // European Enterprise & Public Sector...', tone: 'ok' },
         { text: 'ABB E-Mobility, Omnia Retail, Gardsign.nl, Belastingdienst, Detransparantebroker & DICTU.', tone: 'ai' },
       ],
     };
