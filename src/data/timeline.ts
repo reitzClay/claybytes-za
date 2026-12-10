@@ -383,21 +383,108 @@ export interface BuildingFloor {
   floorNumber: number;
   title: string;
   client: string;
-  org?: string;
-  shortName?: string;
+  org: string;
+  shortName: string;
   logoUrl?: string;
-  location?: string;
-  period?: string;
+  location: string;
+  period: string;
   role: string;
-  headline?: string;
-  thanksNote?: string;
-  accentHex?: string;
+  headline: string;
+  thanksNote: string;
+  accentHex: string;
   deliverables: string[];
   skillsLearned: string[];
   stack: string[];
 }
 
-export const CORPORATE_FLOORS: BuildingFloor[] = [];
+export const CORPORATE_FLOORS: BuildingFloor[] = [
+  {
+    id: 'dictu',
+    floorNumber: 5,
+    title: 'DICTU (via TCS / AAme)',
+    client: 'DICTU / Dutch Ministry of Economic Affairs',
+    org: 'DICTU',
+    shortName: 'DICTU',
+    logoUrl: '/assets/DICTU.png',
+    location: 'The Hague, Netherlands',
+    period: 'Aug 2025 – Nov 2025',
+    role: 'Senior Java Engineer',
+    headline: 'Modernized mission-critical "Jaarnota" annual statement batch processing pipeline.',
+    thanksNote: 'Grateful for the opportunity to work alongside high-caliber DICTU & TCS engineers on Dutch public sector batch infrastructure.',
+    accentHex: '#38bdf8',
+    deliverables: [
+      'Engineered high-throughput Spring Batch (Java 17/21) pipelines for government annual statement calculations',
+      'Optimized Oracle PL/SQL stored procedures and database queries for low-latency batch runs',
+      'Configured Docker Testcontainers for robust local integration testing',
+    ],
+    skillsLearned: ['Spring Batch 5', 'Java 21', 'Oracle PL/SQL', 'Testcontainers'],
+    stack: ['Java 21', 'Spring Batch', 'Oracle PL/SQL', 'Testcontainers', 'JUnit 5'],
+  },
+  {
+    id: 'broker',
+    floorNumber: 4,
+    title: 'Detransparantebroker.nl (Eonics B.V.)',
+    client: 'Detransparantebroker.nl',
+    org: 'Detransparantebroker',
+    shortName: 'Broker',
+    logoUrl: '/assets/eonics.png',
+    location: 'The Hague, Netherlands',
+    period: 'Oct 2024 – Dec 2024',
+    role: 'Senior Full-Stack Java Engineer',
+    headline: 'Full-stack financial brokerage features and backend microservices.',
+    thanksNote: 'Deep appreciation to the Eonics team for creative freedom across backend services and database optimizations.',
+    accentHex: '#22d3ee',
+    deliverables: [
+      'Delivered Java 17 / Spring Boot backend microservices and PostgreSQL integrations',
+      'Maintained high test coverage with Docker Testcontainers and Mockito',
+    ],
+    skillsLearned: ['Financial Domain Rules', 'PostgreSQL Optimization', 'Spring Boot 3'],
+    stack: ['Java 17', 'Spring Boot', 'PostgreSQL', 'Docker', 'Testcontainers'],
+  },
+  {
+    id: 'belastingdienst',
+    floorNumber: 3,
+    title: 'Belastingdienst (Outtask)',
+    client: 'Belastingdienst / Dutch Tax Authority',
+    org: 'Belastingdienst',
+    shortName: 'Tax',
+    logoUrl: '/assets/belastingDienst.png',
+    location: 'Apeldoorn, Netherlands',
+    period: 'Nov 2023 – Oct 2024',
+    role: 'Senior Full-Stack Java Engineer',
+    headline: 'High-security, high-compliance catalog services on Red Hat OpenShift.',
+    thanksNote: 'Special thanks to the Outtask & Belastingdienst team for great collaboration in a regulated government cloud environment.',
+    accentHex: '#a855f7',
+    deliverables: [
+      'Built catalog microservices using Java 17 and Spring Security on Red Hat OpenShift',
+      'Automated deployment pipelines with Tekton CI/CD and Helm charts',
+    ],
+    skillsLearned: ['Red Hat OpenShift', 'Tekton CI/CD', 'Government Security Compliance'],
+    stack: ['Java 17', 'Spring Security', 'OpenShift', 'Tekton', 'Helm'],
+  },
+  {
+    id: 'abb',
+    floorNumber: 2,
+    title: 'ABB E-Mobility • Omnia • Gardsign',
+    client: 'ABB E-Mobility / Weird B.V.',
+    org: 'ABB E-Mobility',
+    shortName: 'ABB',
+    logoUrl: '/assets/ABB.png',
+    location: 'Hilversum, Netherlands',
+    period: 'Dec 2021 – Oct 2023',
+    role: 'Senior Java & Frontend Engineer',
+    headline: 'EV Charger HMI, Omnia Angular 14 modernization & Gardsign Quarkus migration.',
+    thanksNote: 'Massive thank you to Weird B.V., ABB, Omnia, and Gardsign teams for two incredible years of innovation.',
+    accentHex: '#f59e0b',
+    deliverables: [
+      'Engineered TypeScript/C++/Java HMI interfaces for ABB E-Mobility EV fast-charging stations',
+      'Modernized Omnia Retail from legacy AngularJS to Angular 14 with Storybook UI components',
+      'Migrated Gardsign.nl backend from PHP to Java 17 Quarkus running on Kubernetes',
+    ],
+    skillsLearned: ['Quarkus Microservices', 'Angular 14', 'C++ HMI Integration', 'Kubernetes'],
+    stack: ['Java 17', 'Quarkus', 'TypeScript', 'Angular 14', 'Storybook', 'Kubernetes'],
+  },
+];
 
 export interface WallPlaque {
   id: string;

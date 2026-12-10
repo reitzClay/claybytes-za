@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  CORPORATE_FLOORS,
   TIMELINE_MILESTONES,
+  type BuildingFloor,
   type TimelineMilestone,
 } from './data/timeline';
 import { RunwayScene, type TelemetrySnapshot } from './world/RunwayScene';
 import { TopBar } from './components/TopBar';
 import { TimelineScrubber } from './components/TimelineScrubber';
 import { ZoneHudCard } from './components/ZoneHudCard';
+import { BuildingExplorer } from './components/BuildingExplorer';
 import { CliboTerminal } from './components/CliboTerminal';
 import { DetailDrawer } from './components/DetailDrawer';
 import { ClassicViewModal } from './components/ClassicViewModal';
@@ -33,6 +36,7 @@ export function App() {
   const [activeMilestone, setActiveMilestone] = useState<TimelineMilestone>(
     TIMELINE_MILESTONES[0]
   );
+  const [activeFloor, setActiveFloor] = useState<BuildingFloor | null>(null);
   const [atHorizon, setAtHorizon] = useState(false);
   const [telemetry, setTelemetry] = useState<TelemetrySnapshot>({
     z: 8,
@@ -123,6 +127,20 @@ export function App() {
       setDrawerMilestone(boot);
     } else {
       setDrawerMilestone(milestone);
+    }
+  };
+
+  const handleSelectFloor = (floorId: string) => {
+    const found = CORPORATE_FLOORS.find((f) => f.id === floorId);
+    if (found) setActiveFloor(found);
+  };
+
+  const handleStepFloor = (delta: number) => {
+    const current = activeFloor || CORPORATE_FLOORS[0];
+    const idx = CORPORATE_FLOORS.findIndex((f) => f.id === current.id);
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < CORPORATE_FLOORS.length) {
+      setActiveFloor(CORPORATE_FLOORS[nextIdx]);
     }
   };
 
@@ -229,6 +247,17 @@ export function App() {
           telemetry={telemetry}
           onInspect={handleInspect}
           onJumpToBootcamp={handleJumpToBootcamp}
+        />
+      )}
+
+      {/* Building Explorer Overlay for European Corporate Milestone */}
+      {activeMilestone.id === '2022-corporate' && (
+        <BuildingExplorer
+          activeFloor={activeFloor || CORPORATE_FLOORS[0]}
+          hudVisible={!hudHidden && drawerMilestone === null && !classicOpen}
+          onSelectFloor={handleSelectFloor}
+          onStepFloor={handleStepFloor}
+          onExit={() => setActiveFloor(null)}
         />
       )}
 

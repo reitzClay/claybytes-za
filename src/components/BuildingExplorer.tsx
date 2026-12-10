@@ -1,4 +1,3 @@
-/*
 import { useState } from 'react';
 import {
   ArrowDown,
@@ -198,4 +197,3 @@ export function BuildingExplorer({
     </section>
   );
 }
-*/
