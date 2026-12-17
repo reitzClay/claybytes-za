@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "claybytes-za",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "TENANT_ID": "claybytes-ceres",
+    "CLIBO_NAME": "Clibo",
+    "CLIBO_LOCATION": "Ceres, Witzenberg, Western Cape",
+    "LIVEKIT_URL": "wss://claybytes-p-5jgfi75x.livekit.cloud"
+  }
+  // Required Secrets (set via `wrangler secret put <KEY>`):
+  // - LIVEKIT_API_KEY: LiveKit Cloud API Key (APIxxxx...)
+  // - LIVEKIT_API_SECRET: LiveKit Cloud Secret Key
+  // - WHATSAPP_ACCESS_TOKEN: Meta Graph API Access Token
+  // - WHATSAPP_PHONE_NUMBER_ID: Meta Graph API Phone Number ID
+}

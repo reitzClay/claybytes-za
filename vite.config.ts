@@ -1,22 +1,27 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
+import path from 'path';
 
 export default defineConfig({
-  base: '/',
-  server: {
-    host: true,
+  plugins: [
+    react(),
+    tailwindcss(),
+    cloudflare(),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src/client'),
+    },
   },
-  plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',
+    emptyOutDir: true,
     sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ['three'],
-        },
-      },
-    },
+  },
+  server: {
+    host: true,
+    port: 5173,
   },
 });
