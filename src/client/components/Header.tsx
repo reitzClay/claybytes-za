@@ -1,5 +1,4 @@
 import React from 'react';
-import { MessageSquare } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: string;
@@ -39,9 +38,13 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             href="https://wa.me/27791415159?text=Hi%20ClayBytes,%20I%20have%20an%20operational%20problem%20in%20my%20business%20and%20would%20like%20a%20solution%20and%20quote."
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3c666b]/20 hover:bg-[#3c666b]/30 border border-[#3c666b]/40 text-white text-xs font-mono transition-all"
+            className="hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#3c666b]/20 hover:bg-[#3c666b]/35 border border-[#3c666b]/40 text-white text-xs font-mono transition-all group"
           >
-            <MessageSquare className="w-4 h-4 text-emerald-400" />
+            <img
+              src="/assets/whatsapp.png"
+              alt="WhatsApp"
+              className="w-4 h-4 object-contain group-hover:scale-110 transition-transform"
+            />
             <span>WhatsApp Us</span>
           </a>
         </div>
