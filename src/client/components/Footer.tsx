@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-[#4561d1]" />
-              <span>+27 (0)82 000 0000</span>
+              <span>(+27) 79 141 5159</span>
             </li>
           </ul>
         </div>

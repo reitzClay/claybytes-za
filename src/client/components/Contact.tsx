@@ -49,7 +49,7 @@ export const Contact: React.FC = () => {
               </div>
               <div>
                 <span className="font-bold block">Direct WhatsApp</span>
-                <span className="text-[#9baeb0]">+27 (0)82 000 0000</span>
+                <span className="text-[#9baeb0]">(+27) 79 141 5159</span>
               </div>
             </div>
           </div>
@@ -66,7 +66,7 @@ export const Contact: React.FC = () => {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="e.g. Pieter van der Merwe"
+                  placeholder="e.g. Jan van der Merwe"
                   className="w-full bg-[#0b1120] border border-[#3c666b]/40 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#4561d1]"
                 />
               </div>
@@ -90,7 +90,7 @@ export const Contact: React.FC = () => {
                   required
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="+27 82 000 0000"
+                  placeholder="(+27) 79 141 5159"
                   className="w-full bg-[#0b1120] border border-[#3c666b]/40 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#4561d1]"
                 />
               </div>

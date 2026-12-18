@@ -16,11 +16,10 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
           className="flex items-center gap-3 cursor-pointer group"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3c666b] to-[#4561d1] flex items-center justify-center shadow-lg shadow-[#3c666b]/20 group-hover:scale-105 transition-transform">
-            <Zap className="w-5 h-5 text-white" />
+            <Zap className="w-15 h-15 text-white" />
           </div>
           <div>
             <span className="font-extrabold text-lg text-white tracking-tight">ClayBytes</span>
-            <span className="text-[10px] font-mono block text-[#9baeb0] tracking-wider uppercase">Ceres • Witzenberg</span>
           </div>
         </div>
 

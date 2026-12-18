@@ -24,9 +24,9 @@ export const Hero: React.FC = () => {
 
       <div className="max-w-5xl mx-auto text-center relative z-10 space-y-8">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#3c666b]/20 border border-[#3c666b]/40 text-xs font-mono text-white">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Clibo AI • Voice, WhatsApp &amp; Document Operations for SA Businesses</span>
+        <div className="inline-flex items-center gap-2 px-30 py-1.5 rounded-full bg-[#3c666b]/20 border border-[#3c666b]/40 text-xs font-mono text-white">
+         { /* <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> */}
+          <span>Clibo AI • Voice, WhatsApp, E-mail, Phone-calls &amp; Document Operations for SA Businesses</span>
         </div>
 
         {/* Main Headline */}
@@ -74,7 +74,7 @@ export const Hero: React.FC = () => {
                   type="tel"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  placeholder="+27 82 000 0000"
+                  placeholder="(+27) 79 141 5159"
                   className="w-full bg-[#0f172a] border border-[#3c666b]/40 rounded-xl p-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4561d1] transition-colors"
                   required
                 />
