@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #0f172a;
+    color: #9baeb0;
+  }
+}
+
+.glow-bg {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(60, 102, 107, 0.15) 0%, rgba(69, 97, 209, 0.08) 50%, transparent 70%);
+  filter: blur(80px5);
+  pointer-events: none;
+  z-index: 0;
+}

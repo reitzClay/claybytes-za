@@ -1,0 +1,5 @@
+- `[ ]` Step 1: Set up project frontend infrastructure (Vite, Tailwind CSS, React, Lucide icons, Framer Motion)
+- `[ ]` Step 2: Implement enhanced MCP backend tools & prompt for Witzenberg Agri, Workshop mechanics, and Dental POPIA workflows
+- `[ ]` Step 3: Build interactive Clibo Live Voice/Text Widget with Vertical Roleplay mode, status indicators, and simulated WhatsApp preview cards
+- `[ ]` Step 4: Build Landing Page sections (Hero, Core Promise, Industry Tabs, Why Local Beats Global, 3-Step Rollout, Conversion Footer)
+- `[ ]` Step 5: Verify build, test local edge routing, and deploy to Cloudflare production
