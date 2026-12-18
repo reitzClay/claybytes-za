@@ -1,6 +1,5 @@
 import React from 'react';
 import { Mic, MessageSquare, FileText } from 'lucide-react';
-import { WhatsAppDispatchCard } from './WhatsAppDispatchCard';
 
 export const Hero: React.FC = () => {
   return (
@@ -54,9 +53,6 @@ export const Hero: React.FC = () => {
             <p className="text-xs text-[#9baeb0]">Reads job cards, stock sheets &amp; syncs operational data without manual entry.</p>
           </div>
         </div>
-
-        {/* Interactive Instant WhatsApp Company Details & Demo Dispatch Card */}
-        <WhatsAppDispatchCard />
       </div>
     </section>
   );
