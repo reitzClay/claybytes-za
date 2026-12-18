@@ -10,7 +10,7 @@ export const About: React.FC = () => {
           Engineering Excellence Rooted in <span className="text-[#3c666b]">Witzenberg</span>
         </h2>
         <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#9baeb0]">
-          ClayBytes (Pty) Ltd is a B-BBEE Level 1 vertical AI and automation provider founded by senior fullstack and automation engineers with over 15 years of enterprise software experience.
+          ClayBytes (Pty) Ltd is a B-BBEE Level 1 vertical AI and automation provider founded by senior fullstack and automation engineer with over 15 years of enterprise software experience.
         </p>
       </div>
 

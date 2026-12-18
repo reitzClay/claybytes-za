@@ -238,10 +238,13 @@ app.all('/mcp/*', async (c) => {
 });
 
 /**
- * Fallback route: Clean blank canvas
+ * Fallback route: Serve static assets (React SPA) via Cloudflare ASSETS binding
  */
-app.get('*', (c) => {
-  return c.html('<!DOCTYPE html><html><head><title>ClayBytes v3 — Clean Canvas</title></head><body style="background:#030712;color:#94a3b8;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px;">ClayBytes v3 Worker API Active — Blank Canvas Ready</body></html>', 200);
+app.get('*', async (c) => {
+  if (c.env.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+  return c.text('ClayBytes v3 Worker API Active', 200);
 });
 
 export default app;
