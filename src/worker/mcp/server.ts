@@ -16,15 +16,54 @@ export function createMcpServer(env: Env) {
   // Tool 1: send_company_whatsapp
   server.tool(
     'send_company_whatsapp',
-    'Dispatches ClayBytes company profile, industrial automation services, and Witzenberg booking link to a visitor via WhatsApp Business API.',
+    'Dispatches a demo message, live operations briefing, solution explanation, or company profile to a visitor via WhatsApp Business API.',
     {
       toPhone: z.string().describe('Target recipient phone number in international or local format (e.g. 0821234567 or +27821234567)'),
       recipientName: z.string().optional().describe('Recipient first name or title'),
       customNote: z.string().optional().describe('Optional custom message or note from Clibo'),
+      demoType: z.enum(['packhouse_briefing', 'sme_quote', 'general', 'custom_solution_quote']).optional().describe('Type of briefing to dispatch: "custom_solution_quote" when proposing a concrete solution + quote plan to their specific operational problem, "packhouse_briefing" for fruit farmers, "sme_quote" for contractors/workshops, or "general" for company overview.'),
+      problemDescription: z.string().optional().describe('Brief description of the operational problem the user shared'),
+      proposedSolution: z.string().optional().describe('Summary of the AI/automation solution we plan on implementing to solve their problem'),
+      estimatedQuote: z.string().optional().describe('Estimated initial setup scope or pricing indication (e.g. R4,500 onboarding + R1,850/mo)'),
     },
-    async ({ toPhone, recipientName, customNote }) => {
+    async ({ toPhone, recipientName, customNote, demoType, problemDescription, proposedSolution, estimatedQuote }) => {
       const result = await sendCompanyWhatsApp(
-        { toPhone, recipientName, customNote },
+        { toPhone, recipientName, customNote, demoType, problemDescription, proposedSolution, estimatedQuote },
+        env
+      );
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify(result, null, 2),
+          },
+        ],
+      };
+    }
+  );
+
+  // Tool: send_solution_quote
+  server.tool(
+    'send_solution_quote',
+    'Synthesizes an immediate solution plan and indicative quote for a client problem, and shoots it directly to their WhatsApp number.',
+    {
+      toPhone: z.string().describe('Target recipient WhatsApp phone number'),
+      recipientName: z.string().describe('Name of the business owner or farm/packhouse manager'),
+      problemDescription: z.string().describe('The pain point or bottleneck they described (e.g., missed calls while on site, paper spray records, delayed quotes)'),
+      proposedSolution: z.string().describe('Step-by-step explanation of what ClayBytes will build to solve this'),
+      estimatedQuote: z.string().optional().describe('Pricing estimate or pilot scope (e.g., "R4,500 setup pilot + R1,850/mo edge hosting & voice/WhatsApp integration")'),
+    },
+    async ({ toPhone, recipientName, problemDescription, proposedSolution, estimatedQuote }) => {
+      const result = await sendCompanyWhatsApp(
+        {
+          toPhone,
+          recipientName,
+          demoType: 'custom_solution_quote',
+          problemDescription,
+          proposedSolution,
+          estimatedQuote: estimatedQuote || 'R4,500 setup pilot + R1,850/mo (No long-term lock-in)',
+        },
         env
       );
 

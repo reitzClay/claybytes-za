@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, MessageSquare } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: string;
@@ -15,8 +15,8 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
           onClick={() => setActiveTab('home')}
           className="flex items-center gap-3 cursor-pointer group"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3c666b] to-[#4561d1] flex items-center justify-center shadow-lg shadow-[#3c666b]/20 group-hover:scale-105 transition-transform">
-            <Zap className="w-15 h-15 text-white" />
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3c666b] to-[#4561d1] flex items-center justify-center shadow-lg shadow-[#3c666b]/20 group-hover:scale-105 transition-transform p-2">
+            <img src="/assets/claybytes_minimal.png" alt="ClayBytes" className="w-full h-full object-contain" />
           </div>
           <div>
             <span className="font-extrabold text-lg text-white tracking-tight">ClayBytes</span>
@@ -25,25 +25,18 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
 
         {/* Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-          {['home', 'about', 'products', 'price', 'contact'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`capitalize transition-colors pb-1 border-b-2 ${
-                activeTab === tab
-                  ? 'text-white border-[#4561d1]'
-                  : 'text-[#9baeb0] border-transparent hover:text-white'
-              }`}
-            >
-              {tab === 'products' ? 'Products & Solutions' : tab}
-            </button>
-          ))}
+          <button
+            onClick={() => setActiveTab('home')}
+            className="capitalize transition-colors pb-1 border-b-2 text-white border-[#4561d1]"
+          >
+            Home
+          </button>
         </nav>
 
         {/* CTA Button */}
         <div className="flex items-center gap-4">
           <a
-            href="https://wa.me/27820000000?text=Hi%20ClayBytes,%20I%20want%20to%20test%20Clibo%20AI"
+            href="https://wa.me/27791415159?text=Hi%20ClayBytes,%20I%20have%20an%20operational%20problem%20in%20my%20business%20and%20would%20like%20a%20solution%20and%20quote."
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3c666b]/20 hover:bg-[#3c666b]/30 border border-[#3c666b]/40 text-white text-xs font-mono transition-all"

@@ -114,12 +114,19 @@ app.post('/api/webhook/tool-call', async (c) => {
     console.log(`[MCP Tool Call] ${tool}`, args);
 
     let result: any;
-    if (tool === 'send_company_whatsapp') {
+    if (tool === 'send_company_whatsapp' || tool === 'send_solution_quote') {
       result = await sendCompanyWhatsApp(
         {
           toPhone: args.toPhone || args.phone,
           recipientName: args.recipientName || args.name,
           customNote: args.customNote || args.note,
+          demoType: tool === 'send_solution_quote' ? 'custom_solution_quote' : (args.demoType || 'general'),
+          problemDescription: args.problemDescription,
+          proposedSolution: args.proposedSolution,
+          estimatedQuote: args.estimatedQuote,
+          useTemplate: args.useTemplate !== undefined ? args.useTemplate : true,
+          templateName: args.templateName,
+          templateLanguage: args.templateLanguage,
         },
         c.env
       );
@@ -172,13 +179,38 @@ app.post('/api/webhook/tool-call', async (c) => {
 app.post('/api/send-whatsapp', async (c) => {
   try {
     const body = await c.req.json();
-    const { toPhone, recipientName, customNote } = body;
+    const {
+      toPhone,
+      recipientName,
+      customNote,
+      demoType = 'general',
+      problemDescription,
+      proposedSolution,
+      estimatedQuote,
+      useTemplate,
+      templateName,
+      templateLanguage,
+    } = body;
 
     if (!toPhone) {
       return c.json({ success: false, error: 'Phone number is required' }, 400);
     }
 
-    const result = await sendCompanyWhatsApp({ toPhone, recipientName, customNote }, c.env);
+    const result = await sendCompanyWhatsApp(
+      {
+        toPhone,
+        recipientName,
+        customNote,
+        demoType,
+        problemDescription,
+        proposedSolution,
+        estimatedQuote,
+        useTemplate: useTemplate !== undefined ? useTemplate : true,
+        templateName,
+        templateLanguage,
+      },
+      c.env
+    );
     return c.json(result);
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);

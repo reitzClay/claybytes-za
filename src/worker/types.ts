@@ -6,6 +6,8 @@ export interface Env {
   AVATAR_API_KEY?: string;
   WHATSAPP_ACCESS_TOKEN?: string;
   WHATSAPP_PHONE_NUMBER_ID?: string;
+  WHATSAPP_TEMPLATE_NAME?: string;
+  WHATSAPP_TEMPLATE_LANG?: string;
   LLM_API_KEY?: string;
   LIVEKIT_API_KEY?: string;
   LIVEKIT_API_SECRET?: string;
@@ -19,6 +21,13 @@ export interface SendWhatsAppParams {
   toPhone: string;
   recipientName?: string;
   customNote?: string;
+  useTemplate?: boolean;
+  templateName?: string;
+  templateLanguage?: string;
+  demoType?: 'packhouse_briefing' | 'sme_quote' | 'general' | 'custom_solution_quote';
+  problemDescription?: string;
+  proposedSolution?: string;
+  estimatedQuote?: string;
 }
 
 export interface SendVoiceNoteParams {

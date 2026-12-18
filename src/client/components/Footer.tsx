@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, ShieldCheck, MapPin, Mail, Phone } from 'lucide-react';
+import { ShieldCheck, MapPin, Mail, Phone } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -8,8 +8,8 @@ export const Footer: React.FC = () => {
         {/* Col 1: Brand & Bio */}
         <div className="space-y-4 md:col-span-1">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#3c666b] flex items-center justify-center">
-              <Zap className="w-4 h-4 text-white" />
+            <div className="w-10 h-10 rounded-lg bg-[#3c666b] flex items-center justify-center p-2">
+              <img src="/assets/claybytes_minimal.png" alt="ClayBytes" className="w-full h-full object-contain" />
             </div>
             <span className="font-bold text-white text-lg">ClayBytes</span>
           </div>
@@ -35,13 +35,12 @@ export const Footer: React.FC = () => {
 
         {/* Col 3: Navigation */}
         <div className="space-y-3">
-          <h4 className="text-xs font-mono text-white uppercase tracking-wider">Quick Links</h4>
+          <h4 className="text-xs font-mono text-white uppercase tracking-wider">Solutions & Demos</h4>
           <ul className="space-y-2 text-xs">
             <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
-            <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
-            <li><a href="#products" className="hover:text-white transition-colors">Products & Solutions</a></li>
-            <li><a href="#price" className="hover:text-white transition-colors">Pricing & Tiers</a></li>
-            <li><a href="#contact" className="hover:text-white transition-colors">Contact & Audit</a></li>
+            <li><a href="https://wa.me/27791415159?text=Hi%20ClayBytes,%20I%20want%20to%20test%20the%20Packhouse%20AI%20Demo" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Packhouse & Cold-Store Ops</a></li>
+            <li><a href="https://wa.me/27791415159?text=Hi%20ClayBytes,%20I%20want%20to%20test%20the%20SME%20Receptionist%20Demo" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">SME 24/7 AI Receptionist</a></li>
+            <li><a href="https://wa.me/27791415159?text=Hi%20ClayBytes,%20I%20want%20to%20test%20Clibo%20Voice%20AI" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Clibo Voice & WhatsApp Demo</a></li>
           </ul>
         </div>
 
