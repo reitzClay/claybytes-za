@@ -7,10 +7,44 @@ const MAX_MESSAGES_PER_24H = 2;
 const WINDOW_24H_MS = 24 * 60 * 60 * 1000;
 
 /**
+ * Normalizes user-provided phone numbers, supporting international country codes (+31, +27, 0031, etc.)
+ */
+export function normalizePhoneNumber(phone: string): string {
+  let cleaned = phone.trim();
+
+  // Convert spoken "plus 31..." or "plus31..." to "+31..."
+  cleaned = cleaned.replace(/^plus\s*/i, '+');
+
+  // If starts with '+', strip non-digits and preserve leading international country code
+  if (cleaned.startsWith('+')) {
+    return cleaned.replace(/[^\d]/g, '');
+  }
+
+  // Handle international prefix "0031..." -> "31..."
+  if (cleaned.startsWith('00')) {
+    return cleaned.slice(2).replace(/[^\d]/g, '');
+  }
+
+  const digits = cleaned.replace(/[^\d]/g, '');
+
+  // If already starts with recognized international country codes (e.g. 31 for NL, 27 for ZA)
+  if ((digits.startsWith('31') || digits.startsWith('27') || digits.startsWith('44')) && digits.length >= 10) {
+    return digits;
+  }
+
+  // Default single leading '0' to SA (+27)
+  if (digits.startsWith('0')) {
+    return `27${digits.slice(1)}`;
+  }
+
+  return digits;
+}
+
+/**
  * Enforces per-number rate limiting (max 2 messages per 24 hours per phone number)
  */
 export function checkRateLimit(phone: string): RateLimitResult {
-  const cleanPhone = phone.replace(/[^\d+]/g, '');
+  const cleanPhone = normalizePhoneNumber(phone);
   const now = Date.now();
   const timestamps = rateLimitMap.get(cleanPhone) || [];
 
@@ -38,7 +72,7 @@ export function checkRateLimit(phone: string): RateLimitResult {
  * Records a successful dispatch for rate limiting
  */
 function recordDispatch(phone: string) {
-  const cleanPhone = phone.replace(/[^\d+]/g, '');
+  const cleanPhone = normalizePhoneNumber(phone);
   const timestamps = rateLimitMap.get(cleanPhone) || [];
   timestamps.push(Date.now());
   rateLimitMap.set(cleanPhone, timestamps);
@@ -162,10 +196,7 @@ export async function sendCompanyWhatsApp(params: SendWhatsAppParams, env: Env) 
     };
   }
 
-  const cleanPhone = toPhone.replace(/[^\d]/g, '');
-  const formattedPhone = cleanPhone.startsWith('0')
-    ? `27${cleanPhone.slice(1)}`
-    : cleanPhone;
+  const formattedPhone = normalizePhoneNumber(toPhone);
 
   const { summary, fullText } = buildDemoContent(
     demoType,
@@ -288,10 +319,7 @@ export async function sendCompanyVoiceNote(params: SendVoiceNoteParams, env: Env
     };
   }
 
-  const cleanPhone = toPhone.replace(/[^\d]/g, '');
-  const formattedPhone = cleanPhone.startsWith('0')
-    ? `27${cleanPhone.slice(1)}`
-    : cleanPhone;
+  const formattedPhone = normalizePhoneNumber(toPhone);
 
   const voiceScript =
     script ||
