@@ -353,3 +353,168 @@ export async function sendCompanyVoiceNote(params: SendVoiceNoteParams, env: Env
     note: 'Voice note simulated. Meta Graph API keys required for live .ogg audio dispatch.',
   };
 }
+
+/**
+ * Downloads a temporary media file (e.g. WhatsApp audio voice note) from Meta Graph API
+ */
+export async function downloadMetaMedia(
+  mediaId: string,
+  accessToken: string
+): Promise<{ buffer: ArrayBuffer; mimeType: string } | null> {
+  try {
+    // Step 1: Query Meta to get media URL
+    const mediaMetaUrl = `https://graph.facebook.com/v21.0/${mediaId}`;
+    const metaRes = await fetch(mediaMetaUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    if (!metaRes.ok) {
+      console.error('Failed to query Meta media ID:', await metaRes.text());
+      return null;
+    }
+
+    const metaData = (await metaRes.json()) as any;
+    const downloadUrl = metaData.url;
+    const mimeType = metaData.mime_type || 'audio/ogg';
+
+    if (!downloadUrl) return null;
+
+    // Step 2: Download the raw audio binary buffer
+    const audioRes = await fetch(downloadUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    if (!audioRes.ok) {
+      console.error('Failed to download audio binary:', await audioRes.text());
+      return null;
+    }
+
+    const buffer = await audioRes.arrayBuffer();
+    return { buffer, mimeType };
+  } catch (err) {
+    console.error('downloadMetaMedia error:', err);
+    return null;
+  }
+}
+
+/**
+ * Helper to convert ArrayBuffer to Base64 string in Cloudflare Workers environment
+ */
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  let binary = '';
+  const bytes = new Uint8Array(buffer);
+  const len = bytes.byteLength;
+  for (let i = 0; i < len; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+/**
+ * Processes an incoming WhatsApp voice note directly via Gemini 2.0 Flash Multimodal API
+ */
+export async function processVoiceNoteWithGemini(
+  audioBuffer: ArrayBuffer,
+  mimeType: string,
+  env: Env
+): Promise<string> {
+  if (!env.LLM_API_KEY) {
+    return `🎙️ *Voice Note Received (Demo Mode):*
+Clibo detected your audio note! Add your \`LLM_API_KEY\` to enable live Gemini Multimodal transcription and automated work order parsing.`;
+  }
+
+  try {
+    const base64Audio = arrayBufferToBase64(audioBuffer);
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.LLM_API_KEY}`;
+
+    const promptText = `You are Clibo, an AI technical assistant built by Clayton Reitz (ex-ABB industrial automation engineer) in Ceres, Witzenberg, Western Cape, South Africa.
+
+TASK:
+1. Listen to this incoming WhatsApp voice note from a user in Ceres / Witzenberg.
+2. Transcribe the spoken audio verbatim (English or Afrikaans).
+3. Extract any operational task, block number, cold-room issue, or quote request.
+4. Formulate a warm, helpful response formatted cleanly for WhatsApp text.
+
+CRITICAL DEMO FRAMING (DO NOT LIE ABOUT SENSORS):
+Frame your response explicitly in Demo Mode so the customer understands how Clibo processes field audio into structured tasks:
+- Start with: "🎙️ *Clibo Voice Note Processor (Demo Mode):*"
+- Include "*Transcription:* [extracted text]"
+- Include "*Parsed Task / Category:* [e.g. Cold Room Telemetry | Irrigation Alert | Workshop Quote]"
+- Conclude with a clear next step or quote plan offer.`;
+
+    const response = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: promptText },
+              {
+                inline_data: {
+                  mime_type: mimeType.split(';')[0],
+                  data: base64Audio,
+                },
+              },
+            ],
+          },
+        ],
+      }),
+    });
+
+    const data = (await response.json()) as any;
+    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!replyText) {
+      console.error('Gemini multimodal error response:', data);
+      return '🎙️ *Clibo:* Voice note received! In production mode, Clibo converts field audio into structured work orders and sends automated WhatsApp follow-ups.';
+    }
+
+    return replyText;
+  } catch (err: any) {
+    console.error('Gemini voice processing exception:', err);
+    return '🎙️ *Clibo:* Voice note received and processed in Ceres edge node!';
+  }
+}
+
+/**
+ * Processes an incoming text message via Gemini API
+ */
+export async function processIncomingTextMessageWithGemini(
+  userText: string,
+  env: Env
+): Promise<string> {
+  if (!env.LLM_API_KEY) {
+    return `👋 *Hello from Clibo (ClayBytes Ceres)!*
+
+Thank you for your message: "${userText}". We build 24/7 AI receptionists and packhouse automation for the Witzenberg valley.
+
+🌐 Visit: https://claybytes.co.za
+💬 Call Clayton Reitz: (+27) 79 141 5159`;
+  }
+
+  try {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.LLM_API_KEY}`;
+    const promptText = `You are Clibo, an AI technical assistant built by Clayton Reitz (ex-ABB industrial automation engineer with 17+ years experience) in Ceres, Witzenberg, Western Cape, South Africa.
+
+Reply to this WhatsApp message from a local farmer, packhouse manager, or business owner:
+"${userText}"
+
+Keep your reply warm, practical, bilingual (English/Afrikaans), concise (1-3 paragraphs max), and format with WhatsApp markdown (*bold*, bullet points). Always frame demo telemetry or quotes clearly and offer a direct solution plan.`;
+
+    const response = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+      }),
+    });
+
+    const data = (await response.json()) as any;
+    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    return replyText || `👋 Thank you for contacting ClayBytes in Ceres! We received your message: "${userText}".`;
+  } catch (err) {
+    return `👋 Thank you for contacting ClayBytes in Ceres!`;
+  }
+}

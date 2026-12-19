@@ -1,9 +1,16 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { AccessToken } from 'livekit-server-sdk';
-import { Env, ToolCallPayload } from './types';
+import { Env, ToolCallPayload, WhatsAppWebhookPayload } from './types';
 import { CLIBO_SYSTEM_PROMPT } from './prompt';
-import { sendCompanyWhatsApp, sendCompanyVoiceNote, checkRateLimit } from './tools/whatsapp';
+import {
+  sendCompanyWhatsApp,
+  sendCompanyVoiceNote,
+  checkRateLimit,
+  downloadMetaMedia,
+  processVoiceNoteWithGemini,
+  processIncomingTextMessageWithGemini,
+} from './tools/whatsapp';
 import { createMcpServer } from './mcp/server';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -214,6 +221,99 @@ app.post('/api/send-whatsapp', async (c) => {
     return c.json(result);
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+/**
+ * GET /api/webhook/whatsapp
+ * Meta Webhook Verification Endpoint (Challenge verification)
+ */
+app.get('/api/webhook/whatsapp', (c) => {
+  const mode = c.req.query('hub.mode');
+  const token = c.req.query('hub.verify_token');
+  const challenge = c.req.query('hub.challenge');
+
+  const verifyToken = c.env.WHATSAPP_VERIFY_TOKEN || 'claybytes_ceres_secret';
+
+  if (mode === 'subscribe' && token === verifyToken) {
+    console.log('[Meta Webhook Verified]');
+    return c.text(challenge || '', 200);
+  }
+
+  return c.text('Forbidden: Invalid verify token', 403);
+});
+
+/**
+ * POST /api/webhook/whatsapp
+ * Meta Webhook Inbound Event Endpoint (Handles incoming WhatsApp text & voice notes)
+ */
+app.post('/api/webhook/whatsapp', async (c) => {
+  try {
+    const body = (await c.req.json()) as WhatsAppWebhookPayload;
+
+    // Acknowledge Meta immediately to prevent retry loops
+    c.executionCtx?.waitUntil(
+      (async () => {
+        const changes = body.entry?.[0]?.changes?.[0]?.value;
+        const message = changes?.messages?.[0];
+        const contact = changes?.contacts?.[0]?.profile?.name || 'Friend';
+
+        if (!message) return;
+
+        const senderPhone = message.from; // e.g. 27821234567
+
+        // Case 1: Inbound Text Message
+        if (message.type === 'text' && message.text?.body) {
+          const incomingText = message.text.body;
+          console.log(`[WhatsApp Inbound Text from ${senderPhone}]: ${incomingText}`);
+
+          const replyText = await processIncomingTextMessageWithGemini(incomingText, c.env);
+          await sendCompanyWhatsApp(
+            {
+              toPhone: senderPhone,
+              recipientName: contact,
+              customNote: replyText,
+              useTemplate: false, // Freeform response inside active 24h window
+            },
+            c.env
+          );
+        }
+
+        // Case 2: Inbound Voice Note (Audio .ogg)
+        if (message.type === 'audio' && message.audio?.id) {
+          const mediaId = message.audio.id;
+          const mimeType = message.audio.mime_type || 'audio/ogg';
+          console.log(`[WhatsApp Inbound Voice Note from ${senderPhone}], Media ID: ${mediaId}`);
+
+          if (c.env.WHATSAPP_ACCESS_TOKEN) {
+            const downloaded = await downloadMetaMedia(mediaId, c.env.WHATSAPP_ACCESS_TOKEN);
+            if (downloaded) {
+              const geminiResponseText = await processVoiceNoteWithGemini(
+                downloaded.buffer,
+                downloaded.mimeType || mimeType,
+                c.env
+              );
+
+              // Send synthesized text & task breakdown back to WhatsApp user
+              await sendCompanyWhatsApp(
+                {
+                  toPhone: senderPhone,
+                  recipientName: contact,
+                  customNote: geminiResponseText,
+                  useTemplate: false,
+                },
+                c.env
+              );
+            }
+          }
+        }
+      })()
+    );
+
+    return c.json({ status: 'EVENT_RECEIVED' }, 200);
+  } catch (err: any) {
+    console.error('Meta Webhook error:', err);
+    return c.json({ status: 'ERROR', error: err.message }, 500);
   }
 });
 

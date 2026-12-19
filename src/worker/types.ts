@@ -8,6 +8,7 @@ export interface Env {
   WHATSAPP_PHONE_NUMBER_ID?: string;
   WHATSAPP_TEMPLATE_NAME?: string;
   WHATSAPP_TEMPLATE_LANG?: string;
+  WHATSAPP_VERIFY_TOKEN?: string;
   LLM_API_KEY?: string;
   LIVEKIT_API_KEY?: string;
   LIVEKIT_API_SECRET?: string;
@@ -15,6 +16,44 @@ export interface Env {
   ASSETS: {
     fetch: (request: Request) => Promise<Response>;
   };
+}
+
+export interface WhatsAppWebhookMessage {
+  from: string;
+  id: string;
+  timestamp: string;
+  type: 'text' | 'audio' | 'image' | 'interactive' | 'button' | 'unknown';
+  text?: {
+    body: string;
+  };
+  audio?: {
+    id: string;
+    mime_type: string;
+  };
+}
+
+export interface WhatsAppWebhookPayload {
+  object: string;
+  entry?: Array<{
+    id: string;
+    changes?: Array<{
+      value: {
+        messaging_product: string;
+        metadata: {
+          display_phone_number: string;
+          phone_number_id: string;
+        };
+        contacts?: Array<{
+          profile: {
+            name: string;
+          };
+          wa_id: string;
+        }>;
+        messages?: WhatsAppWebhookMessage[];
+      };
+      field: string;
+    }>;
+  }>;
 }
 
 export interface SendWhatsAppParams {
