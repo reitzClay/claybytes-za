@@ -6,11 +6,16 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  "workers_dev": true,
   "assets": {
     "directory": "./dist/client",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS"
   },
+  "routes": [
+    { "pattern": "claybytes.co.za", "custom_domain": true },
+    { "pattern": "www.claybytes.co.za", "custom_domain": true }
+  ],
   "vars": {
     "ENVIRONMENT": "production",
     "TENANT_ID": "claybytes-ceres",
