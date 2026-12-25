@@ -53,6 +53,66 @@ app.get('/api/health', (c) => {
 });
 
 /**
+ * POST /api/token
+ * Mints LiveKit AccessToken and returns { serverUrl, token, participantToken } for @livekit/components-react useSession
+ */
+app.post('/api/token', async (c) => {
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const { language = 'en', recipientPhone, roomName = 'ceres-clibo-room' } = body;
+
+    const colo = (c.req.raw as any).cf?.colo || 'CPT-EDGE';
+    const participantIdentity = `user_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+    const livekitUrl = c.env.LIVEKIT_URL || 'wss://claybytes-p-5jgfi75x.livekit.cloud';
+
+    let token = `simulated_token_${participantIdentity}`;
+
+    // Mint live LiveKit AccessToken if secrets exist
+    if (c.env.LIVEKIT_API_KEY && c.env.LIVEKIT_API_SECRET) {
+      const at = new AccessToken(c.env.LIVEKIT_API_KEY, c.env.LIVEKIT_API_SECRET, {
+        identity: participantIdentity,
+        name: 'Witzenberg Visitor',
+        ttl: '15m',
+      });
+
+      at.addGrant({
+        room: roomName,
+        roomJoin: true,
+        canPublish: true,
+        canSubscribe: true,
+      });
+
+      token = await at.toJwt();
+    }
+
+    return c.json({
+      success: true,
+      sessionId: participantIdentity,
+      serverUrl: livekitUrl,
+      url: livekitUrl,
+      token,
+      accessToken: token,
+      participantToken: token,
+      webrtc: {
+        edgeColo: colo,
+        signalStatus: 'READY',
+      },
+      avatar: {
+        name: c.env.CLIBO_NAME || 'Clibo',
+        role: 'Agri & SME AI Specialist (Ex-ABB Engineering)',
+        location: 'Ceres, Witzenberg Valley',
+        language,
+        systemPrompt: CLIBO_SYSTEM_PROMPT,
+      },
+      rateLimits: recipientPhone ? checkRateLimit(recipientPhone) : null,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+/**
  * POST /api/rtc-session
  * Mints LiveKit AccessToken for the React frontend client to join the Clibo room
  */
