@@ -7,3 +7,7 @@ dist-ssr
 .env.*
 !.env.example
 .DS_Store
+.wrangler
+.artifacts
+.dev.vars
+.idea

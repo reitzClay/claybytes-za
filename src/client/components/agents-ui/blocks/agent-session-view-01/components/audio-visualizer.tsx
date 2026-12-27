@@ -92,6 +92,7 @@ export function AudioVisualizer({
   type,
   config,
   className,
+  isChatOpen,
   ...props
 }: AudioVisualizerProps) {
   const { state, audioTrack } = useVoiceAssistant();

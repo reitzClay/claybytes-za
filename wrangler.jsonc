@@ -21,11 +21,7 @@
     "TENANT_ID": "claybytes-ceres",
     "CLIBO_NAME": "Clibo",
     "CLIBO_LOCATION": "Ceres, Witzenberg, Western Cape",
-    "LIVEKIT_URL": "wss://claybytes-p-5jgfi75x.livekit.cloud"
+    "LIVEKIT_API_KEY": "APIhF9RyKumxVJ5",
+    "LIVEKIT_URL": "wss://claybytes-tqiccwic.livekit.cloud"
   }
-  // Required Secrets (set via `wrangler secret put <KEY>`):
-  // - LIVEKIT_API_KEY: LiveKit Cloud API Key (APIxxxx...)
-  // - LIVEKIT_API_SECRET: LiveKit Cloud Secret Key
-  // - WHATSAPP_ACCESS_TOKEN: Meta Graph API Access Token
-  // - WHATSAPP_PHONE_NUMBER_ID: Meta Graph API Phone Number ID
 }

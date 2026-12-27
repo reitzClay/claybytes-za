@@ -25,13 +25,7 @@ export const App: React.FC = () => {
 
     if (triggerVoice) {
       setTimeout(() => {
-        const wrapper = document.getElementById('lk-embed-wrapper');
-        if (wrapper) {
-          const shadowRoot = wrapper.shadowRoot;
-          const btn = shadowRoot ? (shadowRoot.querySelector('button') as HTMLButtonElement) : null;
-          if (btn) btn.click();
-          else (wrapper as HTMLElement).click();
-        }
+        window.dispatchEvent(new CustomEvent('clibo_trigger_voice'));
       }, 150);
     }
   };
@@ -47,7 +41,10 @@ export const App: React.FC = () => {
 
       {/* Main Content */}
       <main className="relative z-10">
-        <Hero />
+        <Hero
+          termsAccepted={termsAccepted}
+          onRequireTerms={() => handleAcceptTerms(true)}
+        />
         <TrustCarousel />
       </main>
 

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Mic, ArrowRight, MessageSquare, Bot, X, Sparkles, PlusCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RotatingImage } from './RotatingImage';
-import { NativeVoiceHero } from './NativeVoiceHero';
+import { VoiceHero } from './VoiceHero';
 
 interface AutomationItem {
   title: string;
@@ -249,7 +249,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoiceChat, termsAccepted = tru
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7bb6bd]/15 border border-[#3c666b]/40 text-xs font-mono text-emerald-400">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-extrabold tracking-wide text-white">Clibo AI • Autonomous 24/7 AI Operations Command Center</span>
+
         </div>
+
+        {/* Main Header */}
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          AI Operations Built for Real Work, <span className="bg-gradient-to-r from-emerald-400 to-[#4561d1] bg-clip-text text-transparent">Not Just Desk Jobs</span>
+        </h1>
 
         {/* Subheadline */}
         <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#9baeb0] leading-relaxed">
@@ -257,8 +263,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoiceChat, termsAccepted = tru
         </p>
       </div>
 
-      {/* Native Voice AI Aura Centerpiece */}
-      <NativeVoiceHero
+      {/* Clean Floating Minimalist Voice AI Centerpiece */}
+      <VoiceHero
         termsAccepted={termsAccepted}
         onRequireTerms={onRequireTerms ?? (() => window.dispatchEvent(new CustomEvent('clibo_trigger_voice')))}
       />
