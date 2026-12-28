@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InstantProposalCard } from './components/InstantProposalCard';
+import { IntegrationSection } from './components/IntegrationSection';
+import { RoadmapSection } from './components/RoadmapSection';
 import { TrustCarousel } from './components/TrustCarousel';
 import { Footer } from './components/Footer';
 import { ShieldAlert, Check, ArrowRight } from 'lucide-react';
@@ -46,6 +48,8 @@ export const App: React.FC = () => {
           termsAccepted={termsAccepted}
           onRequireTerms={() => handleAcceptTerms(true)}
         />
+        <RoadmapSection />
+        <IntegrationSection />
         <div className="px-6">
           <InstantProposalCard />
         </div>
