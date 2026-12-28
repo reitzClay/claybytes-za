@@ -87,7 +87,7 @@ export const InstantProposalCard: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Get an Instant AI Solution Plan
             </h2>
-            <p className="text-xs sm:text-sm text-[#9baeb0]">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Describe what’s slowing your team down. Clibo will synthesize an automated workflow and email it straight to your inbox.
             </p>
           </div>
@@ -105,7 +105,7 @@ export const InstantProposalCard: React.FC = () => {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. Company Name / Your name (Optional)"
-                  className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors"
+                  className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors"
                 />
               </div>
 
@@ -121,7 +121,7 @@ export const InstantProposalCard: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. clay@packhouse.co.za"
-                  className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors"
+                  className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors"
                 />
               </div>
             </div>
@@ -138,7 +138,7 @@ export const InstantProposalCard: React.FC = () => {
                 value={bottleneck}
                 onChange={(e) => setBottleneck(e.target.value)}
                 placeholder="e.g. We lose 15 hours a week hand-typing spray records for Global G.A.P. audits, or mechanics miss customer calls while under pressure"
-                className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors resize-none"
+                className="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400/50 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 transition-colors resize-none"
               />
             </div>
 
@@ -150,7 +150,7 @@ export const InstantProposalCard: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-[#4561d1] hover:from-emerald-400 hover:to-indigo-500 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 hover:scale-[1.01] disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 hover:scale-[1.01] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (
                 <>

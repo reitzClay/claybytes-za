@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { InstantProposalCard } from './components/InstantProposalCard';
 import { TrustCarousel } from './components/TrustCarousel';
 import { Footer } from './components/Footer';
 import { ShieldAlert, Check, ArrowRight } from 'lucide-react';
@@ -40,11 +41,14 @@ export const App: React.FC = () => {
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Main Content */}
-      <main className="relative z-10">
+      <main className="relative z-10 space-y-16">
         <Hero
           termsAccepted={termsAccepted}
           onRequireTerms={() => handleAcceptTerms(true)}
         />
+        <div className="px-6">
+          <InstantProposalCard />
+        </div>
         <TrustCarousel />
       </main>
 

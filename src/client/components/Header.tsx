@@ -23,14 +23,14 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
         </div>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+        {/* <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           <button
             onClick={() => setActiveTab('home')}
             className="capitalize transition-colors pb-1 border-b-2 text-white border-[#4561d1]"
           >
             Home
           </button>
-        </nav>
+        </nav> */}
 
         {/* CTA Button */}
         <div className="flex items-center gap-4">

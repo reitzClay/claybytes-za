@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-brand-bg: #0f172a;
+  --color-brand-card: #0b1120;
+  --color-brand-teal: #3c666b;
+  --color-brand-indigo: #4561d1;
+  --color-brand-muted: #a3b8ba;
+}
+
 @layer base {
   body {
-    background-color: #0f172a;
-    color: #9baeb0;
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-muted);
   }
 }
 

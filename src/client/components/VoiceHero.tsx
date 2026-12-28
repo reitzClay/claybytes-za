@@ -70,6 +70,26 @@ function VoiceHeroInner({ termsAccepted, onRequireTerms }: VoiceHeroProps) {
     };
   }, [isActive]);
 
+  const hasConnectedRef = useRef(false);
+
+  // Track when session successfully connects
+  useEffect(() => {
+    if (!isActive) {
+      hasConnectedRef.current = false;
+      return;
+    }
+    if (session.connectionState === 'connected') {
+      hasConnectedRef.current = true;
+    }
+  }, [isActive, session.connectionState]);
+
+  // Automatically close / reset when LiveKit session connectionState becomes 'disconnected' after a successful connection
+  useEffect(() => {
+    if (isActive && hasConnectedRef.current && session.connectionState === 'disconnected') {
+      handleDisconnect();
+    }
+  }, [isActive, session.connectionState]);
+
   // Free the LiveKit room & Gemini concurrency slot immediately on tab close/refresh
   useEffect(() => {
     const handlePageExit = () => {
@@ -170,13 +190,13 @@ function VoiceHeroInner({ termsAccepted, onRequireTerms }: VoiceHeroProps) {
                 ? `Clibo • ${agentState.toUpperCase()}`
                 : !termsAccepted
                 ? 'Clibo AI • Locked'
-                : 'Clibo Voice AI • Tap to Connect'}
+                : 'Clibo Voice AI'}
             </span>
           </div>
 
           {/* Visualizer Picker Selector */}
           <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800 text-[10px] font-mono">
-            <Layers className="w-3 h-3 text-slate-400 ml-1 mr-0.5" />
+            <Layers className="w-3.5 h-3.5 text-slate-400 ml-1 mr-0.5" />
             {(['aura', 'wave', 'bar', 'radial'] as VisualizerStyle[]).map((style) => (
               <button
                 key={style}
@@ -185,9 +205,9 @@ function VoiceHeroInner({ termsAccepted, onRequireTerms }: VoiceHeroProps) {
                   setVisualizerStyle(style);
                 }}
                 className={cn(
-                  'px-2 py-0.5 rounded-lg capitalize transition-colors cursor-pointer',
+                  'px-2.5 py-1 rounded-lg capitalize transition-colors cursor-pointer',
                   visualizerStyle === style
-                    ? 'bg-emerald-500 text-slate-950 font-bold'
+                    ? 'bg-emerald-400 text-slate-950 font-extrabold'
                     : 'text-slate-400 hover:text-white'
                 )}
               >
@@ -255,11 +275,11 @@ function VoiceHeroInner({ termsAccepted, onRequireTerms }: VoiceHeroProps) {
         )}
 
         {/* Live Chat Transcript Drawer */}
-        {isActive && isChatOpen && (
+        {/* {isActive && isChatOpen && (
           <div className="relative z-10 w-full max-h-56 overflow-y-auto rounded-2xl bg-slate-900/95 border border-slate-800 p-3 text-left shadow-inner animate-in fade-in slide-in-from-top-2">
             <AgentChatTranscript agentState={agentState} messages={messages} />
           </div>
-        )}
+        )} */}
 
         {/* Bottom Bar: Action Buttons / Locked State Banner */}
         <div className="relative z-10 w-full">
@@ -286,17 +306,17 @@ function VoiceHeroInner({ termsAccepted, onRequireTerms }: VoiceHeroProps) {
             /* Unlocked Tap-to-Talk Action Button */
             <button
               onClick={handleVisualizerTap}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-[#4561d1] hover:from-emerald-400 hover:to-indigo-500 text-slate-950 font-extrabold text-sm tracking-wide shadow-xl shadow-emerald-500/20 hover:scale-[1.01] transition-all cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm tracking-wide shadow-xl shadow-emerald-500/20 hover:scale-[1.01] transition-all cursor-pointer"
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-5 h-5 text-slate-950" />
               <span>Talk to Clibo Live Now</span>
             </button>
           ) : (
             /* Active Live Controls Bar */
-            <div className="w-full flex items-center justify-center bg-slate-900/90 border border-slate-800 p-2.5 rounded-2xl">
+            <div className="w-full flex items-center justify-between px-4 bg-slate-900/90 border border-slate-800 py-2.5 rounded-2xl">
               <AgentControlBar
                 variant="livekit"
-                controls={{ leave: true, microphone: true, chat: true, camera: false, screenShare: false }}
+                controls={{ leave: true, microphone: true, chat: false, camera: false, screenShare: false }}
                 isChatOpen={isChatOpen}
                 isConnected={session.isConnected}
                 onDisconnect={handleDisconnect}

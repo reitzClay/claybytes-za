@@ -253,12 +253,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoiceChat, termsAccepted = tru
         </div>
 
         {/* Main Header */}
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
           AI Operations Built for Real Work, <span className="bg-gradient-to-r from-emerald-400 to-[#4561d1] bg-clip-text text-transparent">Not Just Desk Jobs</span>
         </h1>
 
         {/* Subheadline */}
-        <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#9baeb0] leading-relaxed">
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
           Clibo unifies weather telemetry, drone vision, CCTV feeds, WhatsApp voice notes, and live Excel/Google Sheets via MCP into a resilient 24/7 operations command center.
         </p>
       </div>
@@ -435,14 +435,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoiceChat, termsAccepted = tru
             </div>
 
             <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-xs text-[#9baeb0]">
+              <span className="text-xs text-slate-300">
                 Ready to deploy this exact workflow for your team in days?
               </span>
               <a
                 href={`https://wa.me/27791415159?text=${encodeURIComponent(selectedIndustry.whatsappPrefill)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-[#4561d1] hover:from-emerald-400 hover:to-indigo-500 text-slate-950 font-extrabold text-xs font-mono tracking-wide transition-all shadow-lg shadow-emerald-500/20"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-xs font-mono tracking-wide transition-all shadow-lg shadow-emerald-500/20"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>{selectedIndustry.whatsappPrefill.split('/')[0]} →</span>

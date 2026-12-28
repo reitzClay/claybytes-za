@@ -99,10 +99,10 @@ export const TrustCarousel: React.FC = () => {
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3c666b]/20 border border-[#3c666b]/40 text-[11px] font-mono text-emerald-400 mb-2">
           <span>PROVEN ENTERPRISE TRACK RECORD</span>
         </div>
-        <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
           17+ Years Engineering Mission-Critical Systems for Global &amp; SA Giants
         </h2>
-        <p className="text-xs text-[#9baeb0] mt-1 max-w-2xl mx-auto">
+        <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl mx-auto leading-relaxed">
           From industrial ABB automation and Dutch government platforms to top-tier South African insurance and healthcare.
         </p>
       </div>
